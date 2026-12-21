@@ -1,8 +1,8 @@
 # Lila i Iskra – Dolina Siedmiu Barw
 
-**[Zagraj w przeglądarce bez logowania](https://lila-i-iskra-gra.przestrze-ro-0078.chatgpt.site/)** · [Sterowanie](#sterowanie) · [Testy](TESTY.md) · [Licencje](licenses/ZASOBY.md)
+**[Zagraj w przeglądarce bez logowania](https://pawjan88.github.io/dolina-siedmiu-barw/)** · [Zapasowy link do gry](https://lila-i-iskra-gra.przestrze-ro-0078.chatgpt.site/) · [Sterowanie](#sterowanie) · [Testy](TESTY.md) · [Licencje](licenses/ZASOBY.md)
 
-[![Lila i Iskra w Dolinie Siedmiu Barw](dist/projekt/jazda.webp)](https://lila-i-iskra-gra.przestrze-ro-0078.chatgpt.site/)
+[![Lila i Iskra w Dolinie Siedmiu Barw](dist/projekt/jazda.webp)](https://pawjan88.github.io/dolina-siedmiu-barw/)
 
 Przygodowa gra 3D po polsku. Z Łąki Motyli możesz pojechać do Szepczącego Lasu, nad Jezioro Luster, na Kryształowe Wzgórza lub do Zamku Siedmiu Barw. Możesz jechać na przełaj i w każdej chwili zawrócić. Gra korzysta z WebGL 2 i Three.js r180. Zasoby, w tym dźwięk, znajdują się w projekcie. W trakcie gry serwer dostarcza jedynie pliki statyczne.
 
@@ -14,18 +14,18 @@ Po sklonowaniu repozytorium lub rozpakowaniu archiwum z GitHuba masz wszystkie p
 python3 -m http.server 3000 --directory dist
 ```
 
-Otwórz http://localhost:3000 w aktualnej przeglądarce z WebGL 2 i obsługą DecompressionStream. Żeby zagrać na tablecie w tej samej sieci, otwórz adres IP komputera z dopiskiem `:3000`. Zapis gry jest lokalny w przeglądarce. Adres publiczny i poprzedni adres prywatny mają osobne zapisy.
+Otwórz http://localhost:3000 w aktualnej przeglądarce z WebGL 2 i obsługą DecompressionStream. Żeby zagrać na tablecie w tej samej sieci, otwórz adres IP komputera z dopiskiem `:3000`. Zapis gry jest lokalny w przeglądarce. GitHub Pages i zapasowa strona na Sites mają osobne zapisy. Aby kontynuować wyprawę, wróć na stronę, na której ją rozpoczęto.
 
 ## Wersja dla graczy
 
-Katalog `dist/projekt/` zawiera archiwa kodu, galerię i raporty. Zachowaj je w prywatnym repozytorium. Aby przygotować stronę dla graczy, uruchom poniższe polecenie w katalogu głównym repozytorium.
+GitHub Pages udostępnia grę z katalogu głównego gałęzi `gh-pages`. Pełny kod, galeria i pliki do pobrania są dostępne w publicznej gałęzi `main`. Aby przygotować stronę dla graczy, uruchom poniższe polecenie w katalogu głównym repozytorium.
 
 ```sh
 python3 source/public_game.py public-game
 python3 -m http.server 3000 --directory public-game
 ```
 
-Skrypt wymaga nowego lub pustego katalogu docelowego. Skopiuje pliki gry, dołączy licencje i zastąpi odnośnik do prywatnych archiwów. Na hosting statyczny wgraj tylko zawartość `public-game/`. Strona graczy działa na Sites. Publikacja kolejnych wersji jest osobnym krokiem po zmianach w GitHubie.
+Skrypt wymaga nowego lub pustego katalogu docelowego. Kopiuje pliki gry i dodaje licencje. Aby opublikować nową wersję, skopiuj zawartość `public-game/` do katalogu głównego gałęzi `gh-pages`, zachowaj plik `.nojekyll` i wypchnij zmiany na GitHub. Zapasową stronę na Sites aktualizuje się osobno.
 
 ## Wróżka Lila i dźwięki doliny
 
