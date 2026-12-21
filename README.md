@@ -1,16 +1,31 @@
 # Lila i Iskra – Dolina Siedmiu Barw
 
+**[Zagraj w przeglądarce bez logowania](https://lila-i-iskra-gra.przestrze-ro-0078.chatgpt.site/)** · [Sterowanie](#sterowanie) · [Testy](TESTY.md) · [Licencje](licenses/ZASOBY.md)
+
+[![Lila i Iskra w Dolinie Siedmiu Barw](dist/projekt/jazda.webp)](https://lila-i-iskra-gra.przestrze-ro-0078.chatgpt.site/)
+
 Przygodowa gra 3D po polsku. Z Łąki Motyli możesz pojechać do Szepczącego Lasu, nad Jezioro Luster, na Kryształowe Wzgórza lub do Zamku Siedmiu Barw. Możesz jechać na przełaj i w każdej chwili zawrócić. Gra korzysta z WebGL 2 i Three.js r180. Zasoby, w tym dźwięk, znajdują się w projekcie. W trakcie gry serwer dostarcza jedynie pliki statyczne.
 
 ## Uruchomienie
 
-Rozpakuj obie paczki w tym samym katalogu. Druga zawiera materiały Meshy i tekstury 4K. Zachowaj ścieżkę `dist/assets`. Następnie uruchom poniższe polecenie w katalogu projektu.
+Po sklonowaniu repozytorium lub rozpakowaniu archiwum z GitHuba masz wszystkie pliki, w tym modele, dźwięki i tekstury 4K. Uruchom serwer w katalogu głównym projektu. Wystarczy Python 3.
 
 ```sh
 python3 -m http.server 3000 --directory dist
 ```
 
-Otwórz http://localhost:3000 w aktualnej przeglądarce z WebGL 2 i obsługą DecompressionStream. Żeby zagrać na tablecie w tej samej sieci, otwórz adres IP komputera z dopiskiem `:3000`. Na Sites katalogiem publikacji jest `dist`.
+Otwórz http://localhost:3000 w aktualnej przeglądarce z WebGL 2 i obsługą DecompressionStream. Żeby zagrać na tablecie w tej samej sieci, otwórz adres IP komputera z dopiskiem `:3000`. Zapis gry jest lokalny w przeglądarce. Adres publiczny i poprzedni adres prywatny mają osobne zapisy.
+
+## Wersja dla graczy
+
+Katalog `dist/projekt/` zawiera archiwa kodu, galerię i raporty. Zachowaj je w prywatnym repozytorium. Aby przygotować stronę dla graczy, uruchom poniższe polecenie w katalogu głównym repozytorium.
+
+```sh
+python3 source/public_game.py public-game
+python3 -m http.server 3000 --directory public-game
+```
+
+Skrypt wymaga nowego lub pustego katalogu docelowego. Skopiuje pliki gry, dołączy licencje i zastąpi odnośnik do prywatnych archiwów. Na hosting statyczny wgraj tylko zawartość `public-game/`. Strona graczy działa na Sites. Publikacja kolejnych wersji jest osobnym krokiem po zmianach w GitHubie.
 
 ## Wróżka Lila i dźwięki doliny
 
@@ -110,7 +125,9 @@ python3 source/make_sounds.py Bourne_Woods_2020-05-07_0750.mp3 Wiehern.ogg
 
 ## Edycja świata w Blenderze
 
-Paczki zawierają gotowy eksport i skrypty do budowy sceny. Edytowalny plik .blend można wygenerować osobno. W katalogu projektu pobierz oryginalne mapy Poly Haven i zbuduj scenę w Blenderze 4.3.
+[Otwórz scenę doliny z labiryntem](art/blender/Dolina-Siedmiu-Barw.blend) w Blenderze 4.3. Zachowaj oryginał. Po edycji zapisz kopię w folderze `blender-output` pod nazwą `Dolina-Siedmiu-Barw.blend`.
+
+Jeśli chcesz wygenerować scenę od początku, pobierz mapy Poly Haven i uruchom generator z katalogu głównego projektu.
 
 ```sh
 python3 source/photos.py
@@ -127,7 +144,7 @@ blender -b blender-output/Dolina-Siedmiu-Barw.blend -P source/export_valley.py
 
 W folderze `dist/assets` znajdziesz 22 grafiki WebP z nazwami zaczynającymi się od `m-`. Siedem z nich odpowiada kryształom. Pozostałe służą do wykończenia postaci, siodła, grzywy, stajni, bram, fontanny i skarbów. Pliki te są już gotowe do gry. Podczas gry przeglądarka nie łączy się z Meshy.
 
-Własne próbki PNG można przygotować poleceniem `node source/pack_meshy.cjs ścieżka/do/próbek` z zainstalowanym ImageMagick. Przykładowo plik `cap.png` odpowiada materiałowi `m-cap.webp`. Skrypt pomija brakujące próbki. Plik `dist/surfaces.js` dobiera kolory i połysk powierzchni. Plik `dist/shadows.js` obsługuje bufor cieni nieruchomych obiektów.
+Repozytorium zawiera [22 obrazy źródłowe PNG](art/meshy). Aby odtworzyć z nich tekstury, użyj `node source/pack_meshy.cjs art/meshy`. Własne próbki PNG można przygotować poleceniem `node source/pack_meshy.cjs ścieżka/do/próbek` z zainstalowanym ImageMagick. Przykładowo plik `cap.png` odpowiada materiałowi `m-cap.webp`. Skrypt pomija brakujące próbki. Plik `dist/surfaces.js` dobiera kolory i połysk powierzchni. Plik `dist/shadows.js` obsługuje bufor cieni nieruchomych obiektów.
 
 ## Grafika i wydajność
 
