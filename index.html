@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#183c32">
+  <meta name="description" content="Wsiądź na Iskrę, odkrywaj otwartą dolinę i przywracaj jej siedem barw. Polska gra przygodowa 3D.">
+  <title>Lila i Iskra – Dolina Siedmiu Barw</title>
+  <link rel="preload" href="assets/valley.bin" as="fetch" crossorigin>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <script type="importmap">{"imports":{"three":"./vendor/three.module.min.js","three/addons/":"./vendor/addons/"}}</script>
+</head>
+<body>
+  <main id="app">
+    <div id="view" tabindex="-1" aria-label="Dolina w trzech wymiarach"></div>
+    <div id="cover" class="cover">
+      <header class="masthead">
+        <span class="brand-icon" data-icon="mountain" aria-hidden="true"></span>
+        <div class="buttons"><button class="round glass sound" data-icon="sound" aria-label="Wycisz dźwięk" title="Dźwięk"></button><button class="round glass" id="cover-help" data-icon="help" aria-label="Jak grać" title="Jak grać"></button></div>
+      </header>
+      <section class="intro">
+        <h1>Lila i Iskra</h1>
+        <p class="subtitle">Dolina Siedmiu Barw</p>
+        <p class="intro-copy">Wsiądź na Iskrę, odkryj dolinę i przywróć jej kolory.</p>
+        <div class="start-actions">
+          <button id="play" class="primary" disabled>
+            <span data-icon="play"></span>
+            <span><span id="play-label">Nowa gra</span><small id="play-status">Siodłamy Iskrę…</small></span>
+          </button>
+          <button id="new-game" class="primary restart" aria-haspopup="dialog" disabled hidden><span data-icon="restart"></span>Nowa gra</button>
+        </div>
+        <p id="load-error" class="load-error" hidden role="alert"></p>
+        <div class="intro-keys" aria-label="Sterowanie">
+          <span class="drive-hint">
+            <span class="keypad"><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd></span>
+            <span>lub</span>
+            <span class="keypad arrows" aria-label="Strzałki"><kbd>↑</kbd><kbd>←</kbd><kbd>↓</kbd><kbd>→</kbd></span>
+            Jazda
+          </span><i></i>
+          <span><kbd>Spacja</kbd> Skok</span><i></i>
+          <span><kbd>E</kbd> Tęcza</span>
+        </div>
+        <p class="intro-touch"><span data-icon="touch"></span> Steruj dotykiem</p>
+      </section>
+      <footer class="cover-footer"><span data-icon="compass"></span> Pięć krain do odkrycia</footer>
+      <a class="project-link" href="licencje/">Licencje</a>
+    </div>
+
+    <section id="hud" hidden aria-label="Sterowanie grą">
+      <div class="game-top">
+        <div class="region-pill"><span data-icon="compass"></span><div><span id="region">Łąka Motyli</span><span class="star-line"><span data-icon="star"></span> <b id="stars"></b></span></div></div>
+        <button id="collection" class="collection" aria-label="Kryształy" title="Kryształy"><span id="crystal-slots"></span><span id="crystal-count">0 / 7</span></button>
+        <div class="buttons game-buttons">
+
+          <button id="home-button" class="round glass" data-icon="home" aria-label="Wróć do stajni" title="Wróć do stajni"></button>
+          <button id="pause-button" class="round glass" data-icon="pause" aria-label="Pauza" title="Pauza"></button>
+        </div>
+      </div>
+      <button id="map-button" aria-label="Powiększ mapę doliny" title="Powiększ mapę doliny">
+        <canvas width="300" height="300" aria-hidden="true"></canvas>
+        <span class="rider-pin" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M16 2 28 28 16 22 4 28Z" fill="#ad2055" stroke="#fffaf0" stroke-linejoin="round" stroke-width="3"/></svg></span>
+      </button>
+      <div id="meter" hidden></div>
+      <div id="notice" role="status" aria-live="polite"></div>
+      <div id="prompt" hidden><span data-icon="rainbow"></span><span id="prompt-label">Dotknij tęczy!</span><kbd>E</kbd></div>
+      <div class="game-bottom">
+        <div id="joystick" aria-label="Joystick"><div class="joystick-ring"><span data-icon="move"></span><div id="stick"></div></div></div>
+        <div class="game-keys" role="group" aria-label="Jazda · WASD lub strzałki">
+          <div class="keypad">
+            <button data-drive="KeyW" aria-label="Jedź do przodu" aria-keyshortcuts="W">W</button>
+            <button data-drive="KeyA" aria-label="Skręć w lewo" aria-keyshortcuts="A">A</button>
+            <button data-drive="KeyS" aria-label="Cofnij" aria-keyshortcuts="S">S</button>
+            <button data-drive="KeyD" aria-label="Skręć w prawo" aria-keyshortcuts="D">D</button>
+          </div>
+          <span>lub</span>
+          <div class="keypad arrows">
+            <button data-drive="ArrowUp" aria-label="Jedź do przodu" aria-keyshortcuts="ArrowUp">↑</button>
+            <button data-drive="ArrowLeft" aria-label="Skręć w lewo" aria-keyshortcuts="ArrowLeft">←</button>
+            <button data-drive="ArrowDown" aria-label="Cofnij" aria-keyshortcuts="ArrowDown">↓</button>
+            <button data-drive="ArrowRight" aria-label="Skręć w prawo" aria-keyshortcuts="ArrowRight">→</button>
+          </div>
+        </div>
+        <button id="stable-button" class="primary stable-button" hidden><span data-icon="heart"></span> Ozdoby Iskry</button>
+        <div class="actions">
+          <button id="jump" class="action jump" aria-keyshortcuts="Space" aria-label="Skok"><span data-icon="jump"></span><span>Skok</span><kbd>Spacja</kbd></button>
+          <button id="rainbow" class="action rainbow" aria-label="Tęcza"><span data-icon="rainbow"></span><span>Tęcza</span><kbd>E</kbd></button>
+        </div>
+      </div>
+    </section>
+
+    <div id="overlay" class="overlay" hidden>
+      <section id="panel" class="panel" role="dialog" aria-modal="true" aria-labelledby="panel-title">
+        <button class="round close" id="close" data-icon="close" aria-label="Zamknij"></button>
+        <div id="panel-content"></div>
+      </section>
+    </div>
+  </main>
+  <script src="icons.js"></script>
+  <script type="module" src="game.js"></script>
+</body>
+</html>
