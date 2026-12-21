@@ -1,0 +1,9 @@
+{
+  "private": true,
+  "scripts": {
+    "test": "node ../check.mjs && node play.mjs && node missions.mjs && node ride.mjs && node perimeter.mjs && node keyboard.mjs && node maze.mjs && node restart.mjs && node wardrobe.mjs && node contacts.mjs && node sound.mjs && node exits.mjs && node graphics.mjs"
+  },
+  "devDependencies": {
+    "happy-dom": "21.0.4"
+  }
+}

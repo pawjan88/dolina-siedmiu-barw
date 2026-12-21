@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pliki gry · Lila i Iskra</title>
+  <link rel="icon" href="../assets/favicon.svg">
+  <link rel="stylesheet" href="../style.css">
+  <style>
+    html,body{height:auto;min-height:100%;overflow:auto}
+    body{padding:clamp(20px,7vw,85px);user-select:text;background:#1f463a}
+    main{max-width:740px;margin:0 auto}
+    .files{background:#f8f6e8;color:#28463b;padding:clamp(22px,6vw,48px);border-radius:26px}
+    h1{font-size:clamp(2.6rem,6vw,4.7rem);text-shadow:none;margin:0 0 15px}
+    p,li{line-height:1.55}.files ul{padding-left:22px}
+    a{color:inherit;text-underline-offset:3px}a.primary{text-decoration:none;margin:6px 6px 6px 0}
+    pre{background:#e8ecdb;padding:12px;border-radius:8px;white-space:pre-wrap}
+    nav{margin-bottom:20px}
+    .files h2{line-height:1.2;margin:1.5em 0 .45em}
+    .files a.primary{box-shadow:0 3px 12px #203f301b}
+    .report{margin-top:32px;border-top:1px solid #21473642}
+    audio{display:block;width:100%;margin:16px 0}
+    #grafika,#wrozka,#przejazdy,#pomiary{scroll-margin:20px}
+    table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+    th,td{font-size:.95rem;text-align:right;padding:8px 6px;border-bottom:1px solid #2147362a}
+    tr th:first-child{text-align:left}
+    thead th{background:#e8eddb}
+    figure{margin:21px 0}
+    figcaption{font-weight:700;margin-bottom:8px}
+    figure div{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+    figure img{display:block;width:100%;height:auto;border-radius:10px}
+    .scroll{overflow-x:auto}
+    @media(max-width:550px){body{padding:10px}.files{padding:18px}figure div{grid-template-columns:1fr}td,th{font-size:.875rem;padding:8px 4px}}
+  </style>
+</head>
+<body>
+  <main>
+    <nav><a href="../">Wróć do gry</a></nav>
+    <section class="files">
+      <h1>Pliki gry</h1>
+      <p>Kod, modele, tekstury i polskie nagrania do gry „Lila i Iskra – Dolina Siedmiu Barw”.</p>
+      <a class="primary" href="dolina-projekt.zip" download>Pobierz projekt</a>
+      <a class="primary" href="dolina-tekstury-4k.zip" download>Pobierz materiały Meshy i tekstury 4K</a>
+      <p><a href="#grafika">Zobacz nowe materiały i sprawdź ustawienia karty graficznej</a></p>
+      <p><a href="#przejazdy">Zobacz test zjazdów, skrętów i dźwięków w Chromium</a></p>
+      <p><a href="#pomiary">Zobacz pomiary i zdjęcia z granic doliny</a></p>
+      <h2 id="grafika">Materiały i karta graficzna</h2>
+      <p>Otwórz pauzę klawiszem Esc. Pod wyborem jakości sprawdzisz, czy obraz rysuje karta graficzna (GPU), czy procesor (CPU). Przycisk „Zmierz płynność · 20 s” uruchamia pomiar podczas jazdy. Tryb „Wysoka” zachowuje szczegóły sceny i tekstury 4K.</p>
+      <p>Jeśli gra zgłasza renderowanie programowe, sprawdź akcelerację grafiki w ustawieniach przeglądarki. Na komputerze z dwiema kartami możesz w ustawieniach systemu przypisać przeglądarce wydajniejszą kartę. Po zmianie uruchom przeglądarkę ponownie.</p>
+      <figure>
+        <a href="jazda.webp"><img width="1100" height="690" loading="lazy" src="jazda.webp" alt="Lila z tęczowym warkoczem na grzbiecie Iskry obok drewnianej stajni"></a>
+        <figcaption>Grzywa, skórzane siodło i czaprak w gwiazdy. Ujęcie z silnika gry w trybie wysokim.</figcaption>
+        <div>
+          <a href="smok.webp"><img width="1100" height="690" loading="lazy" src="smok.webp" alt="Odczarowany błękitny smok z łuskami i fioletowymi skrzydełkami na wzgórzach"></a>
+          <a href="chochlik.webp"><img width="1100" height="690" loading="lazy" src="chochlik.webp" alt="Odczarowany miętowy chochlik w czerwonej haftowanej czapce w Szepczącym Lesie"></a>
+        </div>
+      </figure>
+      <p>Zobacz też <a href="troll.webp">trolla na łące</a> i <a href="detale.webp">materiały stroju Lili z bliska</a>. W grze wykorzystano 22 wzory z Meshy, w tym oddzielne tekstury siedmiu kryształów. Oryginalne postacie z Blendera zachowały animacje i odzyskują kolory po odczarowaniu.</p>
+      <p>Cienie drzew i zabudowań można wykorzystać w kolejnych klatkach. Gra na bieżąco rysuje cień Lili i Iskry. Przy tej samej pozycji kamery obraz z zapisanymi cieniami był identyczny z obrazem po ich ponownym obliczeniu.</p>
+      <h3>Czas klatki w trybie wysokim</h3>
+      <p>Średnio 276,1 ms przed zmianą i 222,2 ms po zmianie. Krótszy czas oznacza szybsze rysowanie. W tym teście WebGL 2 w Node.js serwer rysował tę samą trasę na procesorze przy 900 × 555 pikselach.</p>
+      <table>
+        <thead><tr><th scope="col">Trasa</th><th scope="col">Przed</th><th scope="col">Po</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Łąka</th><td>279,8 ms</td><td>250,6 ms</td></tr>
+          <tr><th scope="row">Las</th><td>451,6 ms</td><td>290,2 ms</td></tr>
+          <tr><th scope="row">Zamek</th><td>201,7 ms</td><td>189,7 ms</td></tr>
+          <tr><th scope="row">Labirynt</th><td>171,3 ms</td><td>158,3 ms</td></tr>
+        </tbody>
+      </table>
+      <p>W osobnej próbie w Chromium na serwerze bez GPU gra w trybie lekkim osiągnęła od 2,68 do 3,64 kl./s. Obraz na tej maszynie nadal się zacinał. Wynik na sprzętowej karcie graficznej pozostaje nieznany.</p>
+      <p><a href="testy.md" download>Pobierz opis prób i wyniki pomiarów</a></p>
+      <h2 id="wrozka">Wróżka Lila i dźwięki doliny</h2>
+      <figure>
+        <a href="warkocz.webp"><img width="1360" height="850" src="warkocz.webp" alt="Tęczowy warkocz Lili i półprzezroczyste skrzydła ze złotymi żyłkami"></a>
+        <figcaption>Lila w siodle. Ujęcia z gry.</figcaption>
+        <div>
+          <a href="wrozka.webp"><img width="1360" height="850" src="wrozka.webp" alt="Lila z diademem i różowym kwiatem trzyma wodze Iskry"></a>
+          <a href="skok.webp"><img width="1360" height="850" src="skok.webp" alt="Wróżka pochyla się w siodle podczas skoku przez łąkę"></a>
+        </div>
+      </figure>
+      <p>Posłuchaj, jak Iskra biegnie przez Szepczący Las i rży przy skoku. Potem zabrzmią kolejno Rubin, Bursztyn, Cytryn, Jadeit, Akwamaryn, Szafir i Ametyst.</p>
+      <audio controls preload="none" src="dzwieki.mp3" aria-label="Las, kopyta, skok i siedem kryształów"></audio>
+      <p><small>W próbce usłyszysz fragment nagrania Roberta EA Harveya <a href="https://commons.wikimedia.org/wiki/File:Bourne_Woods_2020-05-07_0750.mp3">Bourne Woods</a> z dodanym szumem liści. <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>. <a href="licencje.md">Źródła dźwięków</a></small></p>
+      <a class="primary" href="../">Zagraj</a>
+      <h2>Jak grać</h2>
+      <p>Wybierz „Nowa gra”, żeby zacząć na Łące Motyli. Jeśli masz już zapis, wybierz „Graj dalej”, aby do niego wrócić. Przycisk „Zacznij od nowa” w oknie potwierdzenia zastąpi zapis nową wyprawą.</p>
+      <p>Steruj strzałkami lub klawiszami WASD. Możesz też przytrzymać myszą przycisk kierunku na ekranie. Naciśnij spację, aby skoczyć z miejsca lub w galopie. Klawisz E wyczarowuje tęczę. Na tablecie użyj joysticka i dwóch przycisków po prawej.</p>
+      <p>Dotknij minimapy w prawym górnym rogu i wybierz kryształ. Jedź za świetlikami. Odczaruj strażnika tęczą i podjedź do kryształu. Gdy zbierzesz wszystkie siedem, otwórz mapę i wybierz „Wjedź na wielką tęczę”.</p>
+      <h2 id="stajnia">Grzywa, ogon i ozdoby Iskry</h2>
+      <p>Wybierz domek. Ustaw kolor grzywy i ogona osobno. Tęczowe kółko z plusem otwiera wybór własnego koloru. Dotknij kilku odblokowanych ozdób, aby je połączyć. Dotknij wybranej ozdoby ponownie, żeby ją zdjąć.</p>
+      <figure>
+        <a href="stajnia.webp"><img width="1360" height="850" loading="lazy" src="stajnia.webp" alt="Iskra z kasztanową grzywą, fioletowym ogonem, kokardą i koroną przy wejściu do stajni"></a>
+        <figcaption>Iskra przed stajnią. Ujęcie z silnika gry bez panelu wyboru ozdób.</figcaption>
+        <div>
+          <a href="las.webp"><img width="1360" height="850" loading="lazy" src="las.webp" alt="Jazda wśród drzew Szepczącego Lasu"></a>
+          <a href="ogrod.webp"><img width="1360" height="850" loading="lazy" src="ogrod.webp" alt="Przejazd przez labirynt w stronę Szafiru"></a>
+        </div>
+      </figure>
+      <h2 id="przejazdy">Zjazdy z tęczy i skręty w labiryncie</h2>
+      <p><strong>Na tęczy</strong> przytrzymaj ↑ lub W, aż Iskra zjedzie na ziemię. Przy powrocie od wodospadu tęcza prowadzi teraz prosto do zachodniej bramy zamku.</p>
+      <p><strong>W labiryncie</strong> puść przycisk jazdy do przodu i przytrzymaj ← lub →, A lub D. Na ekranie dotykowym przesuń joystick w bok. Iskra obróci się w miejscu. Bramki są szersze, a przy skręcie Iskra zwalnia.</p>
+      <figure>
+        <div>
+          <a href="przejazd.webp"><img width="820" height="520" loading="lazy" src="przejazd.webp" alt="Iskra z Lilą na grzbiecie jedzie po tęczy od zamku do wodospadu"></a>
+          <a href="obrot.webp"><img width="820" height="520" loading="lazy" src="obrot.webp" alt="Widok z góry na Iskrę po zawróceniu między kolumnami południowej bramy"></a>
+        </div>
+        <figcaption>Ujęcia z testu w Chromium na lokalnej kopii gry, w ustawieniu „Lekka”.</figcaption>
+      </figure>
+      <p><strong>Przejazdy.</strong> W Chromium Iskra pokonała tęczę w obie strony i przejechała jeszcze około 5 m po ziemi. Zawróciła i ruszyła w każdej z trzech bram. Osobne testy symulacji potwierdziły 18 przejazdów po tęczy i wyjazd z pięciu ciasnych korytarzy po skręcie w lewo i w prawo.</p>
+      <p><strong>Animacja Lili.</strong> W teście ruchu przy 30 i 60 krokach na sekundę oba skrzydła poruszały się podczas zmian tempa, skoku i lądowania. We wcześniejszym pomiarze przed optymalizacją cieni, przy renderowaniu na procesorze, wynik wyniósł <strong>1,93 kl./s</strong>. Obraz wyraźnie się zacinał. Na swoim urządzeniu możesz sprawdzić wynik w pauzie przyciskiem „Zmierz płynność · 20 s”.</p>
+      <p><strong>Dźwięki.</strong> W Chromium zmierzono sygnał szumu lasu, czterech wariantów stukotu, rżenia i wszystkich siedmiu kryształów. Wyciszenie oraz wznowienie dźwięku działają.</p>
+      <p><a href="testy.md" download>Pobierz szczegółowe wyniki testów</a></p>
+      <h2 id="labirynt">Labirynt przy zamku</h2>
+      <p>Wjedź przez jedną z trzech bram z niebieskimi kryształami. Kamera uniesie się nad ogrodem. Iskra nie przeskoczy żywopłotu, ale świetliki pomogą jej odnaleźć Szafir.</p>
+      <figure>
+        <a href="labirynt.webp"><img width="1600" height="1100" loading="lazy" src="labirynt.webp" alt="Widok z góry na dziedziniec zamku i labirynt z trzema bramami. Iskra czeka przy południowej bramie."></a>
+        <figcaption>Ogród ma 30 × 30 m, a żywopłoty sięgają 3,8 m. Widok z góry z silnika gry.</figcaption>
+      </figure>
+      <h2>Jak uruchomić grę lokalnie</h2>
+      <ol>
+        <li>Rozpakuj oba archiwa w tym samym katalogu. Materiały Meshy i tekstury 4K trafią do <code>dist/assets</code>.</li>
+        <li>Uruchom w katalogu projektu mały serwer HTTP.</li>
+      </ol>
+      <pre><code>python3 -m http.server 3000 --directory dist</code></pre>
+      <p>Otwórz <a href="http://localhost:3000">localhost:3000</a> w przeglądarce obsługującej WebGL 2.</p>
+      <ul>
+        <li><a href="instrukcja.md" download>Instrukcja i opis projektu</a></li>
+        <li><a href="testy.md" download>Wyniki testów</a></li>
+        <li><a href="licencje.md" download>Źródła i licencje</a></li>
+      </ul>
+      <section class="report">
+        <h2 id="pomiary">Płynność na krańcach doliny</h2>
+        <p>Te pomiary i widoki pochodzą z wcześniejszej wersji gry, sprzed zmian w roślinności i stajni.</p>
+        <p>W tabeli znajdziesz średnią liczbę klatek na sekundę z 24 przejazdów. Serwer rysował obraz 800 × 450 na procesorze w WebGL 2. Na swoim urządzeniu sprawdzisz wynik w menu pauzy przyciskiem „Zmierz płynność · 20 s”.</p>
+        <div class="scroll"><table>
+        <thead><tr><th>Odcinek</th><th>Lekka</th><th>Auto</th><th>Wysoka</th></tr></thead>
+        <tbody><tr><th scope="row">Północ</th><td>11,3</td><td>9,2</td><td>7,6</td></tr><tr><th scope="row">Północny wschód</th><td>14,0</td><td>10,9</td><td>8,5</td></tr><tr><th scope="row">Wschód</th><td>12,2</td><td>8,7</td><td>6,7</td></tr><tr><th scope="row">Południowy wschód</th><td>12,5</td><td>10,8</td><td>8,5</td></tr><tr><th scope="row">Południe</th><td>15,1</td><td>12,0</td><td>10,1</td></tr><tr><th scope="row">Południowy zachód</th><td>13,3</td><td>10,3</td><td>9,0</td></tr><tr><th scope="row">Zachód</th><td>14,3</td><td>11,2</td><td>8,4</td></tr><tr><th scope="row">Północny zachód</th><td>12,1</td><td>10,4</td><td>8,1</td></tr></tbody></table></div>
+        <p><a href="testy.md" download>Pobierz opis testu i czasy klatek</a></p>
+        <h2>Widoki z ośmiu odcinków</h2>
+        <p>Każda para pokazuje widok w stronę granicy i widok podczas jazdy wzdłuż niej. Ujęcia pochodzą z testu grafiki w wysokiej jakości, bez interfejsu przeglądarki. Dotknij obrazu, aby go powiększyć.</p>
+        <figure><figcaption>Północ</figcaption><div><a href="high-n.webp"><img width="800" height="450" loading="lazy" src="high-n.webp" alt="Widok w stronę granicy · Północ"></a><a href="highride-n.webp"><img width="800" height="450" loading="lazy" src="highride-n.webp" alt="Widok podczas jazdy · Północ"></a></div></figure>
+        <figure><figcaption>Północny wschód</figcaption><div><a href="high-ne.webp"><img width="800" height="450" loading="lazy" src="high-ne.webp" alt="Widok w stronę granicy · Północny wschód"></a><a href="highride-ne.webp"><img width="800" height="450" loading="lazy" src="highride-ne.webp" alt="Widok podczas jazdy · Północny wschód"></a></div></figure>
+        <figure><figcaption>Wschód</figcaption><div><a href="high-e.webp"><img width="800" height="450" loading="lazy" src="high-e.webp" alt="Widok w stronę granicy · Wschód"></a><a href="highride-e.webp"><img width="800" height="450" loading="lazy" src="highride-e.webp" alt="Widok podczas jazdy · Wschód"></a></div></figure>
+        <figure><figcaption>Południowy wschód</figcaption><div><a href="high-se.webp"><img width="800" height="450" loading="lazy" src="high-se.webp" alt="Widok w stronę granicy · Południowy wschód"></a><a href="highride-se.webp"><img width="800" height="450" loading="lazy" src="highride-se.webp" alt="Widok podczas jazdy · Południowy wschód"></a></div></figure>
+        <figure><figcaption>Południe</figcaption><div><a href="high-s.webp"><img width="800" height="450" loading="lazy" src="high-s.webp" alt="Widok w stronę granicy · Południe"></a><a href="highride-s.webp"><img width="800" height="450" loading="lazy" src="highride-s.webp" alt="Widok podczas jazdy · Południe"></a></div></figure>
+        <figure><figcaption>Południowy zachód</figcaption><div><a href="high-sw.webp"><img width="800" height="450" loading="lazy" src="high-sw.webp" alt="Widok w stronę granicy · Południowy zachód"></a><a href="highride-sw.webp"><img width="800" height="450" loading="lazy" src="highride-sw.webp" alt="Widok podczas jazdy · Południowy zachód"></a></div></figure>
+        <figure><figcaption>Zachód</figcaption><div><a href="high-w.webp"><img width="800" height="450" loading="lazy" src="high-w.webp" alt="Widok w stronę granicy · Zachód"></a><a href="highride-w.webp"><img width="800" height="450" loading="lazy" src="highride-w.webp" alt="Widok podczas jazdy · Zachód"></a></div></figure>
+        <figure><figcaption>Północny zachód</figcaption><div><a href="high-nw.webp"><img width="800" height="450" loading="lazy" src="high-nw.webp" alt="Widok w stronę granicy · Północny zachód"></a><a href="highride-nw.webp"><img width="800" height="450" loading="lazy" src="highride-nw.webp" alt="Widok podczas jazdy · Północny zachód"></a></div></figure>
+        <p><a href="../">Wróć do gry</a></p>
+      </section>
+    </section>
+  </main>
+</body>
+</html>
