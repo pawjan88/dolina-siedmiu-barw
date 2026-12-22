@@ -5,11 +5,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#183c32">
   <meta name="description" content="Wsiądź na Iskrę, odkrywaj otwartą dolinę i przywracaj jej siedem barw. Polska gra przygodowa 3D.">
-  <title>Lila i Iskra – Dolina Siedmiu Barw</title>
+  <title>Lila i Iskra – Dolina Siedmiu Barw · 12 · Ostatnia nuta</title>
   <link rel="preload" href="assets/valley.bin" as="fetch" crossorigin>
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="style.css">
-  <script type="importmap">{"imports":{"three":"./vendor/three.module.min.js","three/addons/":"./vendor/addons/"}}</script>
+  <link rel="stylesheet" href="style.css?v=dd7aabf162">
+  <script type="importmap">{"imports":{"three":"./vendor/three.module.min.js","three/addons/":"./vendor/addons/","./adventure.js":"./adventure.js?v=dd7aabf162","./art.js":"./art.js?v=dd7aabf162","./audio.js":"./audio.js?v=dd7aabf162","./branches.js":"./branches.js?v=dd7aabf162","./effects.js":"./effects.js?v=dd7aabf162","./game.js":"./game.js?v=dd7aabf162","./garden.js":"./garden.js?v=dd7aabf162","./guardians.js":"./guardians.js?v=dd7aabf162","./icons.js":"./icons.js?v=dd7aabf162","./interface.js":"./interface.js?v=dd7aabf162","./journal.js":"./journal.js?v=dd7aabf162","./landmarks.js":"./landmarks.js?v=dd7aabf162","./minimap.js":"./minimap.js?v=dd7aabf162","./performance.js":"./performance.js?v=dd7aabf162","./realms.js":"./realms.js?v=dd7aabf162","./rendering.js":"./rendering.js?v=dd7aabf162","./riding.js":"./riding.js?v=dd7aabf162","./scenery.js":"./scenery.js?v=dd7aabf162","./shadows.js":"./shadows.js?v=dd7aabf162","./story.js":"./story.js?v=dd7aabf162","./surfaces.js":"./surfaces.js?v=dd7aabf162","./terrain-data.js":"./terrain-data.js?v=dd7aabf162","./trail.js":"./trail.js?v=dd7aabf162","./valley.js":"./valley.js?v=dd7aabf162","./wonders.js":"./wonders.js?v=dd7aabf162","./world.js":"./world.js?v=dd7aabf162"}}</script>
 </head>
 <body>
   <main id="app">
@@ -22,7 +22,7 @@
       <section class="intro">
         <h1>Lila i Iskra</h1>
         <p class="subtitle">Dolina Siedmiu Barw</p>
-        <p class="intro-copy">Wsiądź na Iskrę, odkryj dolinę i przywróć jej kolory.</p>
+        <p class="intro-copy"><b>12 · Ostatnia nuta</b><br>Wzbij się nad dolinę i odnajdź siostrę Iskry.</p>
         <div class="start-actions">
           <button id="play" class="primary" disabled>
             <span data-icon="play"></span>
@@ -43,7 +43,7 @@
         </div>
         <p class="intro-touch"><span data-icon="touch"></span> Steruj dotykiem</p>
       </section>
-      <footer class="cover-footer"><span data-icon="compass"></span> Pięć krain do odkrycia</footer>
+      <footer class="cover-footer"><span data-icon="compass"></span> Siedem rozdziałów i trzy podniebne wyspy</footer>
       <a class="project-link" href="licencje/">Licencje</a>
     </div>
 
@@ -61,6 +61,12 @@
         <canvas width="300" height="300" aria-hidden="true"></canvas>
         <span class="rider-pin" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M16 2 28 28 16 22 4 28Z" fill="#ad2055" stroke="#fffaf0" stroke-linejoin="round" stroke-width="3"/></svg></span>
       </button>
+      <div id="story12">
+        <button id="journal" title="Dziennik · J" aria-keyshortcuts="J"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/></svg><span>Dziennik</span><kbd>J</kbd></button>
+        <button id="heading12" title="Otwórz dziennik"><svg id="arrow12" style="display:none" viewBox="0 0 24 24"><path d="M12 1 22 22 12 17 2 22Z"/></svg><span id="direction12"></span></button>
+      </div>
+      <div id="flightkeys12"><button id="flight12" hidden>Leć · F</button><button id="down12" hidden>W dół · Q</button></div>
+      <div id="line12" hidden aria-live="polite"></div><button id="skip12" hidden>Pomiń</button>
       <div id="meter" hidden></div>
       <div id="notice" role="status" aria-live="polite"></div>
       <div id="prompt" hidden><span data-icon="rainbow"></span><span id="prompt-label">Dotknij tęczy!</span><kbd>E</kbd></div>
@@ -96,7 +102,7 @@
       </section>
     </div>
   </main>
-  <script src="icons.js"></script>
-  <script type="module" src="game.js"></script>
+  <script src="icons.js?v=dd7aabf162"></script>
+  <script type="module" src="game.js?v=dd7aabf162"></script>
 </body>
 </html>

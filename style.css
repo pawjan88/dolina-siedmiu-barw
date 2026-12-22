@@ -202,3 +202,101 @@ button.gem-row:enabled:hover{background:#dce9c6}
 .stable-view .close{position:sticky;z-index:2;float:right;top:0;margin:-5px -5px -42px 0;box-shadow:0 0 0 3px #f7f6e8}
 
 .adapter-info{font-size:.87rem;font-weight:600;line-height:1.35;color:#345349;text-align:center;margin:5px 0 11px}
+
+/* Ostatnia nuta */
+.intro-copy b{font-size:.77em;letter-spacing:.14em;text-transform:uppercase;color:#fff4af}
+#story12,#flightkeys12{display:flex;position:absolute;gap:6px;flex-direction:column;align-items:flex-start;top:calc(max(15px,env(safe-area-inset-top)) + 60px);left:max(16px,env(safe-area-inset-left));width:min(28vw,256px)}
+#story12 button,#flightkeys12 button,#line12,#skip12{background:#123d36e6;color:var(--white);border:1px solid var(--line);border-radius:16px;box-shadow:0 4px 14px #0f282944;padding:8px 13px;pointer-events:auto;font-weight:600;line-height:1.26}
+#story12 button:hover,#flightkeys12 button:hover,#skip12:hover{background:#335f4c}
+#journal{display:flex;align-items:center;gap:8px}
+#journal svg{color:#ffe2a1}
+#story12 #heading12{font-size:.85rem;color:#ffe9b7;text-align:left;max-width:100%;border-radius:12px}
+#flightkeys12{inset:auto max(16px,env(safe-area-inset-right)) max(119px,env(safe-area-inset-bottom)) auto;flex-direction:row;justify-content:flex-end;width:auto}
+#flightkeys12 button{background:#364276ee;touch-action:none;min-height:44px}
+#line12{position:absolute;left:50%;bottom:calc(20% + 56px);width:max-content;max-width:min(610px,72vw);transform:translateX(-50%);pointer-events:none;text-align:center;background:#142b36d9;padding:12px 19px;font-size:clamp(.85rem,1.3vw,1.03rem)}
+#skip12{position:absolute;right:18px;bottom:18px}
+#hud.cinema12>:not(#line12,#skip12){display:none}
+#hud.cinema12{border:solid #0e2028;border-width:7vh 0}
+#hud.cinema12 #line12{bottom:8%;left:50%;max-width:65vw}
+.book12{color:#294438}
+.book12 h3{margin:1.4em 0 .45em;font:600 1.55rem "Playfair Display",serif;letter-spacing:-.03em}
+.kicker12{font-weight:bold;font-size:.74rem;letter-spacing:.15em;text-transform:uppercase;color:#926132;margin-bottom:.6em}
+.book12 p{font-size:.97rem;margin:.5em 0 .8em}
+.book12 button{border:1px solid #244c392e;color:#154735;background:#e4edd8;padding:.64em .97em;border-radius:12px;font-weight:bold;margin:3px 4px 3px 0}
+.book12 button:hover{background:#f9da8e}
+.book12 .accent12,.book12 .active12 button{background:#24564c;color:white}
+.book12 .accent12:hover,.book12 .active12 button:hover{background:#356859}
+.book12 .sky12{color:#fffdf1;padding:20px;border-radius:19px;background:radial-gradient(ellipse at 98% 0%,#776099,transparent 65%),#2b4757}
+.sky12 strong{font:600 1.6em "Playfair Display",serif}
+.sky12 .accent12{background:#f9da8e;color:#173c3d}
+.sky12 .accent12:hover{background:#ffe5a9}
+.isle12{margin:.5em 0}
+.chapter12{padding:1em .2em;border-bottom:1px solid #29443830}
+.chapter12 strong{font-size:1.1rem}
+.chapter12.active12{background:#f6e8c1;border:0;border-radius:15px;padding:1em}
+.notes12{display:flex;margin:14px 0}
+.notes12 button{flex:1;background:#f8dfeb;font-size:clamp(.76rem,2.25vw,1rem);padding:.5em .1em}
+.notes12 button b{display:block;color:#ce487b;font-size:3.1em}
+.notes12 button:nth-child(2){background:#dceffc}
+.notes12 button:nth-child(2) b{color:#417cc5}
+.notes12 button:last-child{background:#faeaba}
+.notes12 button:last-child b{color:#db9421}
+#score12{font-weight:bold;padding:.7em 0}
+@media(max-width:760px){
+ #story12{width:53vw;left:11px;gap:4px;top:69px}
+ #story12 button{padding:6px 10px;font-size:.84rem}
+ #story12 #heading12{font-size:.77rem}
+ #journal kbd{display:none}
+ #line12{max-width:91vw;bottom:calc(23% + 64px)}
+ #flightkeys12{right:11px;bottom:111px;font-size:.86rem}
+ #prompt{width:max-content;max-width:93vw;bottom:23%}
+}
+@media(max-height:540px){
+ #story12{top:68px;width:28vw}
+ #story12 button,#story12 #heading12{font-size:.74rem;padding:5px 9px}
+ #journal kbd{display:none}
+ #line12{font-size:.77rem;padding:7px;max-width:50vw;bottom:calc(21% + 48px)}
+ #flightkeys12{bottom:98px;font-size:.76rem}
+ #flightkeys12 button{padding:5px 8px;min-height:36px}
+}
+/* Keep the book, compass and captions outside movement controls. */
+#story12{gap:7px;top:calc(max(15px,env(safe-area-inset-top)) + 67px)}
+#heading12{display:flex;align-items:center;gap:6px}
+#heading12 svg{width:17px;height:17px;flex-shrink:0;fill:#ffdc91}
+#notice{max-width:min(42vw,500px)}
+#prompt{max-width:49vw}
+@media(min-width:761px) and (min-height:541px){
+ #line12{bottom:22px;max-width:min(38vw,600px,calc(100vw - 575px));left:53%}
+ #prompt{bottom:126px}
+ #hud:has(#flightkeys12 button:not([hidden])) #prompt{max-width:41vw}
+}
+@media(max-width:690px){
+ #story12{top:calc(max(15px,env(safe-area-inset-top)) + 103px);width:calc(100% - 24px);flex-direction:row;align-items:flex-start}
+ #story12 #heading12{max-width:calc(100vw - 228px);font-size:.74rem;padding:6px 7px}
+ #notice{max-width:93%;top:176px}
+ #prompt{max-width:88%;bottom:173px}
+ #line12{bottom:235px;max-width:92vw}
+ #flightkeys12{bottom:98px}
+ #hud:has(#flightkeys12 button:not([hidden])) .game-keys{bottom:0;max-width:41%;gap:0}
+ #hud:has(#flightkeys12 button:not([hidden])) .game-keys>.keypad:first-child,#hud:has(#flightkeys12 button:not([hidden])) .game-keys>span{display:none}
+}
+@media(max-width:760px) and (min-width:691px){
+ #prompt{max-width:42vw}
+ #notice{top:78px;max-width:43vw}
+ #story12{width:26vw}
+}
+@media(max-height:540px){
+ #line12{max-width:48vw;bottom:150px;padding:6px 10px}
+ #prompt{font-size:.77rem;bottom:107px;max-width:42vw}
+ #notice{top:74px;font-size:.81rem;max-width:40vw}
+ #flightkeys12{bottom:110px}
+ #story12{width:25vw;gap:4px}
+ #story12 button{padding:5px 8px}
+}
+@media(max-height:540px) and (max-width:690px){
+ .collection{top:0;left:48%;transform:translateX(-50%)}
+ #story12{top:72px;flex-direction:column}
+ #story12 #heading12{max-width:100%}
+ .region-pill{max-width:26vw!important}
+ .collection .slot{width:13px}
+}

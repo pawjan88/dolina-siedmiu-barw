@@ -521,7 +521,7 @@ export function makeWorld(scene,renderer,quality){
     const sx=(height(player.x+.5,player.z)-height(player.x-.5,player.z));
     const sz=(height(player.x,player.z+.5)-height(player.x,player.z-.5));
     contact.quaternion.setFromUnitVectors(V(0,1,0),V(-sx,1,-sz).normalize());contact.rotateY(player.yaw);
-    contact.visible=!player.deck;contactMat.uniforms.shade.value=.42/(1+player.jump);
+    contact.visible=!player.deck&&!player.air;contactMat.uniforms.shade.value=.42/(1+player.jump);
     footShade.count=0;
     for(const {point:v,floor} of player.feet||[]){
       const amount=.66*(1-smooth(.015,.52,v.y-floor));
@@ -546,7 +546,7 @@ export function makeWorld(scene,renderer,quality){
     }
   }
   const ridingObstacles=obstacles.filter(o=>o.kind!=='hedge');
-  return {obstacles,ridingObstacles,tick,ready:Promise.all([...packs.tracks,forest.ready]),flowers,jets,cluster,finalBridge,lanterns:forest.lanterns,
+  return {dome,obstacles,ridingObstacles,tick,ready:Promise.all([...packs.tracks,forest.ready]),flowers,jets,cluster,finalBridge,lanterns:forest.lanterns,
     setQuality(value){
       for(const pack of [packs.grass,packs.rock,packs.bark,packs.sand])pack.task.then(tex=>{
         const q=value==='light'?1:4;

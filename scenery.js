@@ -249,6 +249,11 @@ export function scenery(scene,packs,tex,water,quality,clock){
   boards.castShadow=boards.receiveShadow=true;boards.computeBoundingSphere();scene.add(boards);
   const bright=base({roughness:.23,metalness:.13,emissive:'#ab9ce6',emissiveIntensity:.13,flatShading:true});
   finish(bright,'gem',.7,.66,.05);
+  for(const [index,m] of [bright,stone].entries()){
+    const compile=m.onBeforeCompile;
+    m.onBeforeCompile=s=>{compile(s);sightline(s)};
+    m.customProgramCacheKey=()=> 'clearRider'+index;
+  }
   function foliageMaterial(file){
     const m=new T.MeshLambertMaterial({side:T.DoubleSide,map:tex(file,true),vertexColors:true,
       alphaTest:.29,alphaToCoverage:true});
