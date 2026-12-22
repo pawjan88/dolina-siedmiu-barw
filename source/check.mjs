@@ -68,9 +68,10 @@ test('Zapis kolekcji, ozdoby i pozycji po ponownym załadowaniu',()=>{
   assert.deepEqual(readSave(storage),first);
   memory.set('dolina-v1','zepsuty zapis');assert.equal(readSave(storage).started,false);
 });
-test('Komplet czterech GLB z animacją i danymi szkieletu',async()=>{
+test('Komplet pięciu GLB z animacją i danymi szkieletu',async()=>{
   for(const [file,expected] of [
     ['lila-i-iskra.glb',['Stój','Stęp','Kłus','Galop','Skok']],
+    ['echo.glb',['Stój','Stęp','Kłus','Galop','Skok']],
     ['troll.glb',['Spokój','Taniec']],['chochlik.glb',['Spokój','Taniec']],['smok.glb',['Spokój','Taniec']]
   ]){
     const b=await readFile(resolve(root,'assets',file));
@@ -82,7 +83,7 @@ test('Komplet czterech GLB z animacją i danymi szkieletu',async()=>{
 });
 test('Pliki lokalne, polskie wskazówki i zestawy map materiałowych',async()=>{
   const assets=await readdir(resolve(root,'assets'));
-  assert.equal(assets.filter(n=>n.startsWith('voice-')&&n.endsWith('.mp3')).length,20);
+  assert.equal(assets.filter(n=>n.startsWith('voice-')&&n.endsWith('.mp3')).length,43);
   for(const family of ['grass','sand','rock','bark']){
     for(const [kind,format] of [['color','ktx2'],['normal','webp'],['rough','webp']]){
       assert.ok((await stat(resolve(root,'assets',family+'-'+kind+'-2k.'+format))).size>1000);

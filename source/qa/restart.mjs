@@ -1,3 +1,4 @@
+import {charm} from './guard.mjs';
 import './boot.mjs';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
@@ -94,7 +95,7 @@ for(let turn=0;turn<2;turn++){
   for(const g of CRYSTALS){
     qa.teleport({...g,yaw:0});run(.10);
     assert.ok(!qa.state.crystals.includes(g.id),'reactivated guard for '+g.id);
-    key('KeyE');run(.15);key('KeyE',false);
+    charm(g,key,run,qa);
     assert.ok(qa.state.crystals.includes(g.id));
     if(g!==CRYSTALS.at(-1))run(2.1);
   }

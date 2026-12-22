@@ -166,13 +166,13 @@ def export(name):
                              export_animation_mode='NLA_TRACKS',export_def_bones=True)
 
 
-def horse():
+def horse(echo=False):
     clear()
-    fur=material('Iskra · sierść',(.87,.86,.79),.78)
+    fur=material('Iskra · sierść',(.39,.66,.97) if echo else (.87,.86,.79),.78)
     face=material('Iskra · pysk',(.69,.58,.54),.65)
     inner=material('Iskra · uszy',(.57,.33,.32))
     hoof=material('Iskra · kopyta',(.20,.15,.14),.60)
-    mane_colors=[material('Iskra · grzywa '+str(i),c,.38) for i,c in enumerate([
+    mane_colors=[material('Iskra · grzywa '+str(i),[(.49,.18,.84),(.53,.79,1.),(.80,.51,.98),(.95,.94,1.)][i] if echo else c,.38) for i,c in enumerate([
         (.78,.68,.55),(.92,.85,.67),(.85,.76,.62),(.96,.91,.80)])]
     eye=material('Oczy',(.036,.024,.021),.2)
     gleam=material('Blask oczu',(1,.97,.88),.27)
@@ -310,153 +310,154 @@ def horse():
         skin(r,oval('Cannon',b,c,.082,.086,fur,stretch=.60),key+'Knee')
         skin(r,ball('Fetlock',c,(.104,.115,.118),fur),key+'Knee')
         skin(r,cone('Hoof',(c[0],c[1]+.025,.035),(c[0],c[1],.21),.136,hoof,.092),key+'Knee')
-    coat(ball('Saddle blanket',(0,-.27,2.049),(.57,.59,.22),saddle))
-    coat(ball('Saddle seat',(0,-.24,2.205),(.35,.47,.12),tack))
-    coat(ball('Cantle',(0,-.60,2.25),(.32,.13,.16),tack))
-    for sign in [-1,1]:
-        coat(tube('Trim',[(sign*.35,-.73,2.13),(sign*.52,-.53,2.02),(sign*.57,-.25,2.015),(sign*.51,.09,2.04),(sign*.36,.19,2.14)],.015,trim))
-        # Leathers go over the flap. The sole rests on a brass tread.
-        coat(tube('Leather',[(sign*.32,-.24,2.23),(sign*.555,-.155,1.98),(sign*.594,-.10,1.82)],.022,tack))
-        coat(tube('Stirrup',[(sign*x,-.084,z) for x,z in [(.53,1.644),(.522,1.754),(.591,1.826),(.692,1.745),(.694,1.644),(.53,1.644)]],.012,gold,3))
-    def rider(obj): return skin(r,obj,'Rider')
-    def fabric(name,vertices,uvs,faces,mat,bone):
-        mesh=bpy.data.meshes.new(name)
-        mesh.from_pydata(vertices,[],faces)
-        layer=mesh.uv_layers.new()
-        for loop in mesh.loops: layer.data[loop.index].uv=uvs[loop.vertex_index]
-        obj=bpy.data.objects.new(name,mesh)
-        bpy.context.collection.objects.link(obj)
-        skin(r,smooth(obj,mat),bone)
-        return obj
+    if not echo:
+        coat(ball('Saddle blanket',(0,-.27,2.049),(.57,.59,.22),saddle))
+        coat(ball('Saddle seat',(0,-.24,2.205),(.35,.47,.12),tack))
+        coat(ball('Cantle',(0,-.60,2.25),(.32,.13,.16),tack))
+        for sign in [-1,1]:
+            coat(tube('Trim',[(sign*.35,-.73,2.13),(sign*.52,-.53,2.02),(sign*.57,-.25,2.015),(sign*.51,.09,2.04),(sign*.36,.19,2.14)],.015,trim))
+            # Leathers go over the flap. The sole rests on a brass tread.
+            coat(tube('Leather',[(sign*.32,-.24,2.23),(sign*.555,-.155,1.98),(sign*.594,-.10,1.82)],.022,tack))
+            coat(tube('Stirrup',[(sign*x,-.084,z) for x,z in [(.53,1.644),(.522,1.754),(.591,1.826),(.692,1.745),(.694,1.644),(.53,1.644)]],.012,gold,3))
+        def rider(obj): return skin(r,obj,'Rider')
+        def fabric(name,vertices,uvs,faces,mat,bone):
+            mesh=bpy.data.meshes.new(name)
+            mesh.from_pydata(vertices,[],faces)
+            layer=mesh.uv_layers.new()
+            for loop in mesh.loops: layer.data[loop.index].uv=uvs[loop.vertex_index]
+            obj=bpy.data.objects.new(name,mesh)
+            bpy.context.collection.objects.link(obj)
+            skin(r,smooth(obj,mat),bone)
+            return obj
 
-    # Tailor the tunic with a continuous waist, shaped armholes and a scalloped hem.
-    def dress(rings,mat,bone='Rider',petals=False):
-        verts=[];uv=[];faces=[];n=80
-        for i,(z,y,rx,ry) in enumerate(rings):
-            for j in range(n+1):
-                a=j*math.tau/n
-                f=(i/(len(rings)-1))**2 if petals else 0
-                wave=.5-.5*math.cos(10*a)
-                b=1+.075*f*wave
-                verts.append((math.sin(a)*rx*b,y-ry*math.cos(a)*b,z-f*(wave*.065+.055*math.sin(a)**2)))
-                uv.append((j/n,i/(len(rings)-1)))
-                k=len(verts)-1
-                if i*j:
-                    q=(k-n-2,k-n-1,k,k-1)
-                    faces.append(q[::-1] if petals else q)
-        fabric('Petals' if petals else 'Velvet',verts,uv,faces,mat,bone)
-        if petals:
-            skin(r,tube('Gilded hem',verts[-n-1:],.006,gold2,1),bone)
-            for j in range(0,n,8):
-                skin(r,tube('Petal seam',verts[j::n+1],.005,shirt,2),bone)
-
-    coat(ball('Seat',(0,-.256,2.341),(.232,.211,.119),pants))
-    dress([(2.285,-.255,.218,.193),(2.393,-.247,.228,.18),(2.50,-.24,.159,.128),
-           (2.577,-.236,.161,.124),(2.72,-.213,.207,.15),(2.789,-.213,.208,.124),
-           (2.83,-.206,.134,.090),(2.845,-.20,.085,.076)],jacket)
-    dress([(2.48,-.244,.191,.155),(2.431,-.246,.258,.201),(2.417,-.217,.359,.304),
-           (2.376,-.185,.452,.355),(2.306,-.162,.52,.368)],shirt,'Iskra',True)
-    dress([(2.59,-.23,.175,.142),(2.54,-.238,.191,.15),(2.485,-.246,.262,.19),
-           (2.431,-.25,.331,.247)],jacket,'Rider',True)
-    rider(ball('Sash',(0,-.235,2.551),(.181,.153,.064),silk))
-    rider(ball('Buckle',(0,-.077,2.553),(.049,.016,.046),gold))
-    rider(ball('Stone',(0,-.064,2.556),(.028,.012,.030),jewel,16))
-    rider(cone('Neck',(0,-.207,2.78),(0,-.168,2.991),.086,skin_mat,.081))
-    rider(ball('Collar',(0,-.201,2.827),(.156,.129,.054),shirt))
-    rider(tube('Necklace',[(-.139,-.159,2.844),(-.113,-.103,2.794),(0,-.05,2.728),(.113,-.103,2.794),(.139,-.159,2.844)],.009,gold2))
-    rider(ball('Brooch',(0,-.056,2.733),(.039,.015,.048),silk,16))
-    # Face with a rounded brow, tapered chin, high cheeks and soft swept fringe.
-    rider(ball('Face',(0,-.139,3.073),(.193,.182,.218),skin_mat,36))
-    rider(ball('Hair cap',(0,-.207,3.123),(.217,.193,.206),hair,32))
-    # Fine locks combed from the parting, converging behind the circlet.
-    def parting(i):
-        split=(i-11.5)/11.5
-        def arc(t):
-            phi=split*(1.48-.87*t**2)+.045*math.sin(5*t+i*.34)
-            u=.096+1.93*t
-            x=.219*math.sin(u)*math.sin(phi)
-            y=-.207-.194*math.sin(u)*math.cos(phi)
-            z=3.123+.208*math.cos(u)
-            return (x,y,z),(.009+.003*math.sin(i*3))*(.2+.8*math.sin(math.pi*t)**.66)
-        return arc
-    locks('Pasma znad czoła','Rider',[hair,lightHair],24,parting)
-    rider(ball('Nose',(0,.043,3.031),(.027,.024,.021),skin_mat,16))
-    rider(tube('Smile',[(-.046,.026,2.997,.35),(0,.032,2.984),(.046,.026,2.997,.35)],.007,rose,4))
-    for sign,side in [(-1,'L'),(1,'R')]:
-        def strand(name,points,radius,mat,bone='Rider',res=4):
-            return skin(r,tube(name,[(sign*x,y,z,*v) for x,y,z,*v in points],radius,mat,res),bone)
-        rider(ball('Sclera',(sign*.073,.027,3.071),(.035,.015,.043),gleam,16))
-        rider(ball('Iris',(sign*.07,.038,3.072),(.024,.012,.032),silk,16))
-        rider(ball('Eye',(sign*.068,.046,3.074),(.017,.009,.025),eye,16))
-        rider(ball('Catchlight',(sign*.062,.054,3.084),(.008,.004,.009),gleam,12))
-        strand('Lash',[(.041,.039,3.092,.3),(.077,.037,3.114),(.103,.020,3.097),(.121,.014,3.101,.2)],.006,tack)
-        strand('Brow',[(.041,.041,3.135,.5),(.069,.031,3.145),(.107,.011,3.132,.28)],.008,tack)
-        cheek=rider(ball('Blush',(sign*.112,.003,3.018),(.031,.005,.014),cheeks,16))
-        cheek.rotation_euler.z=-sign*.65
-        strand('Pointed ear',[(.155,-.157,3.009),(.194,-.177,3.049,.91),(.252,-.232,3.126,.04)],.048,skin_mat)
-        rider(ball('Moon earring',(sign*.206,-.157,3.003),(.016,.017,.024),gold2,12))
-        for j in range(6):
-            t=j/5
-            strand('Combed waves',[(.008,-.15,3.304),(.101,-.008-.14*t,3.222+.062*t),
-                 (.17+.025*t,-.076-.16*t,3.136+.062*t),(.165,-.272-.063*t,3.035),
-                 (.072,-.39,2.97,.25)],.042,lightHair if j in [1,4] else hair)
-        strand('Curl',[(.155,-.081,3.185),(.176,-.068,3.063),(.152,-.057,2.927),(.183,-.058,2.858,.06)],.029,lightHair)
-        strand('Circlet',[(0,.054,3.178),(.133,.008,3.214),(.216,-.165,3.197),(.166,-.326,3.179),(.01,-.401,3.153)],.012,gold2)
-        strand('Tiara',[(0,.043,3.265),(.082,.026,3.195),(.155,-.029,3.237),(.191,-.092,3.194)],.009,gold)
-        for j in range(5):
-            a=math.tau*j/5
-            rider(ball('Blossom',(sign*.208,-.139+.036*math.cos(a),3.184+.036*math.sin(a)),(.021,.028,.028),rose,12))
-        rider(ball('Pollen',(sign*.227,-.139,3.184),(.017,.018,.018),gold2,12))
-        # Pin the hands to the ends of the reins. Blend the bridle arm from elbow to wrist.
-        rider(ball('Puffed sleeve',(sign*.198,-.21,2.747),(.093,.116,.111),shirt,20))
-        strand('Sleeve',[(.213,-.212,2.765,1.08),(.248,-.189,2.652),(.279,-.136,2.507,.87)],.079,jacket)
-        arm=strand('Arm',[(.277,-.154,2.539,.91),(.286,-.091,2.498),(.29,.112,2.452,.71)],.068,jacket)
-        grip=arm.vertex_groups.new(name='Iskra')
-        for v in arm.data.vertices:
-            w=max(0,min(1,(v.co.y+.136)/.24))
-            grip.add([v.index],w,'REPLACE')
-            arm.vertex_groups['Rider'].add([v.index],1-w,'REPLACE')
-        coat(ball('Cuff',(sign*.29,.104,2.457),(.062,.04,.063),gold2,16))
-        coat(ball('Glove',(sign*.285,.165,2.437),(.055,.067,.057),boot,16))
-        coat(ball('Thumb',(sign*.247,.18,2.467),(.025,.037,.023),boot,12))
-        strand('Thigh',[(.133,-.268,2.341,1.21),(.33,-.134,2.246,1.01),(.504,.024,2.086,.91),(.547,.034,2.004,.74)],.117,pants,'Iskra')
-        coat(ball('Knee',(sign*.546,.029,2.007),(.088,.103,.097),pants,16))
-        strand('Boot',[(.553,.023,2.017,.94),(.587,-.037,1.893),(.603,-.136,1.711,.72)],.094,boot,'Iskra')
-        coat(ball('Boot top',(sign*.569,.007,1.975),(.103,.115,.049),tack,18))
-        coat(ball('Boot button',(sign*.668,.007,1.976),(.014,.019,.018),gold,12))
-        coat(ball('Toe',(sign*.608,-.057,1.707),(.081,.167,.065),boot,20))
-        coat(ball('Sole',(sign*.608,-.054,1.664),(.084,.172,.022),tack,16))
-        # Two curved, leaf-like lobes for each side. The veins follow the surface UVs.
-        for top in [True,False]:
-            vs=[];uv=[];faces=[];n=10
-            for i in range(29):
-                t=i/28
-                w=(.215 if top else .156)*math.sin(t*math.pi)**.72*(.82+.44*t)
+        # Tailor the tunic with a continuous waist, shaped armholes and a scalloped hem.
+        def dress(rings,mat,bone='Rider',petals=False):
+            verts=[];uv=[];faces=[];n=80
+            for i,(z,y,rx,ry) in enumerate(rings):
                 for j in range(n+1):
-                    u=j/n;d=w*(2*u-1)
-                    x=.082+(.587*t+.065*math.sin(math.pi*t)-.793*d if top else .58*t+.31*d)
-                    z=2.675+(.87*t+.608*d if top else -.293*t+.942*d+.066*math.sin(math.pi*t))
-                    y=-.388-(.478 if top else .533)*t-.064*math.sin(math.pi*t)*(1-(2*u-1)**2)
-                    vs.append((sign*x,y,z));uv.append((u,1-t))
-                    k=len(vs)-1
-                    if i*j:faces.append((k-n-2,k-n-1,k,k-1))
-            fabric('Wings',vs,uv,faces,wings,'Wing'+side)
-    rider(ball('Dewdrop',(0,.052,3.212),(.03,.022,.042),jewel,16))
-    for j in range(3):
-        points=[]
-        for i in range(26):
-            t=i/25;a=t*4.8*math.pi+math.tau*j/3
-            points.append((.054*math.sin(a)*(1-.55*t)+.038*math.sin(5*t),-.373-.125*t+.031*math.cos(a),3.09-.581*t,1.05-.45*t))
-        rider(tube('Braid',points,.052,hair if j==0 else lightHair,2))
-    for j in range(3):
-        t=.19+j*.274
-        x=.038*math.sin(5*t);y=-.468-.125*t;z=3.09-.581*t
-        for k in range(5):
-            a=math.tau*k/5
-            rider(ball('Braid petal',(x+.021*math.cos(a),y,z+.021*math.sin(a)),(.015,.009,.015),gold2,12))
-        rider(ball('Heart',(x,y-.012,z),(.012,.008,.012),jewel,12))
-    rider(ball('Tie',(-.036,-.49,2.53),(.058,.059,.03),gold,16))
-    rider(tube('Tassel',[(-.036,-.49,2.537),(-.026,-.528,2.469),(0,-.531,2.401,.06)],.05,hair))
+                    a=j*math.tau/n
+                    f=(i/(len(rings)-1))**2 if petals else 0
+                    wave=.5-.5*math.cos(10*a)
+                    b=1+.075*f*wave
+                    verts.append((math.sin(a)*rx*b,y-ry*math.cos(a)*b,z-f*(wave*.065+.055*math.sin(a)**2)))
+                    uv.append((j/n,i/(len(rings)-1)))
+                    k=len(verts)-1
+                    if i*j:
+                        q=(k-n-2,k-n-1,k,k-1)
+                        faces.append(q[::-1] if petals else q)
+            fabric('Petals' if petals else 'Velvet',verts,uv,faces,mat,bone)
+            if petals:
+                skin(r,tube('Gilded hem',verts[-n-1:],.006,gold2,1),bone)
+                for j in range(0,n,8):
+                    skin(r,tube('Petal seam',verts[j::n+1],.005,shirt,2),bone)
+
+        coat(ball('Seat',(0,-.256,2.341),(.232,.211,.119),pants))
+        dress([(2.285,-.255,.218,.193),(2.393,-.247,.228,.18),(2.50,-.24,.159,.128),
+               (2.577,-.236,.161,.124),(2.72,-.213,.207,.15),(2.789,-.213,.208,.124),
+               (2.83,-.206,.134,.090),(2.845,-.20,.085,.076)],jacket)
+        dress([(2.48,-.244,.191,.155),(2.431,-.246,.258,.201),(2.417,-.217,.359,.304),
+               (2.376,-.185,.452,.355),(2.306,-.162,.52,.368)],shirt,'Iskra',True)
+        dress([(2.59,-.23,.175,.142),(2.54,-.238,.191,.15),(2.485,-.246,.262,.19),
+               (2.431,-.25,.331,.247)],jacket,'Rider',True)
+        rider(ball('Sash',(0,-.235,2.551),(.181,.153,.064),silk))
+        rider(ball('Buckle',(0,-.077,2.553),(.049,.016,.046),gold))
+        rider(ball('Stone',(0,-.064,2.556),(.028,.012,.030),jewel,16))
+        rider(cone('Neck',(0,-.207,2.78),(0,-.168,2.991),.086,skin_mat,.081))
+        rider(ball('Collar',(0,-.201,2.827),(.156,.129,.054),shirt))
+        rider(tube('Necklace',[(-.139,-.159,2.844),(-.113,-.103,2.794),(0,-.05,2.728),(.113,-.103,2.794),(.139,-.159,2.844)],.009,gold2))
+        rider(ball('Brooch',(0,-.056,2.733),(.039,.015,.048),silk,16))
+        # Face with a rounded brow, tapered chin, high cheeks and soft swept fringe.
+        rider(ball('Face',(0,-.139,3.073),(.193,.182,.218),skin_mat,36))
+        rider(ball('Hair cap',(0,-.207,3.123),(.217,.193,.206),hair,32))
+        # Fine locks combed from the parting, converging behind the circlet.
+        def parting(i):
+            split=(i-11.5)/11.5
+            def arc(t):
+                phi=split*(1.48-.87*t**2)+.045*math.sin(5*t+i*.34)
+                u=.096+1.93*t
+                x=.219*math.sin(u)*math.sin(phi)
+                y=-.207-.194*math.sin(u)*math.cos(phi)
+                z=3.123+.208*math.cos(u)
+                return (x,y,z),(.009+.003*math.sin(i*3))*(.2+.8*math.sin(math.pi*t)**.66)
+            return arc
+        locks('Pasma znad czoła','Rider',[hair,lightHair],24,parting)
+        rider(ball('Nose',(0,.043,3.031),(.027,.024,.021),skin_mat,16))
+        rider(tube('Smile',[(-.046,.026,2.997,.35),(0,.032,2.984),(.046,.026,2.997,.35)],.007,rose,4))
+        for sign,side in [(-1,'L'),(1,'R')]:
+            def strand(name,points,radius,mat,bone='Rider',res=4):
+                return skin(r,tube(name,[(sign*x,y,z,*v) for x,y,z,*v in points],radius,mat,res),bone)
+            rider(ball('Sclera',(sign*.073,.027,3.071),(.035,.015,.043),gleam,16))
+            rider(ball('Iris',(sign*.07,.038,3.072),(.024,.012,.032),silk,16))
+            rider(ball('Eye',(sign*.068,.046,3.074),(.017,.009,.025),eye,16))
+            rider(ball('Catchlight',(sign*.062,.054,3.084),(.008,.004,.009),gleam,12))
+            strand('Lash',[(.041,.039,3.092,.3),(.077,.037,3.114),(.103,.020,3.097),(.121,.014,3.101,.2)],.006,tack)
+            strand('Brow',[(.041,.041,3.135,.5),(.069,.031,3.145),(.107,.011,3.132,.28)],.008,tack)
+            cheek=rider(ball('Blush',(sign*.112,.003,3.018),(.031,.005,.014),cheeks,16))
+            cheek.rotation_euler.z=-sign*.65
+            strand('Pointed ear',[(.155,-.157,3.009),(.194,-.177,3.049,.91),(.252,-.232,3.126,.04)],.048,skin_mat)
+            rider(ball('Moon earring',(sign*.206,-.157,3.003),(.016,.017,.024),gold2,12))
+            for j in range(6):
+                t=j/5
+                strand('Combed waves',[(.008,-.15,3.304),(.101,-.008-.14*t,3.222+.062*t),
+                     (.17+.025*t,-.076-.16*t,3.136+.062*t),(.165,-.272-.063*t,3.035),
+                     (.072,-.39,2.97,.25)],.042,lightHair if j in [1,4] else hair)
+            strand('Curl',[(.155,-.081,3.185),(.176,-.068,3.063),(.152,-.057,2.927),(.183,-.058,2.858,.06)],.029,lightHair)
+            strand('Circlet',[(0,.054,3.178),(.133,.008,3.214),(.216,-.165,3.197),(.166,-.326,3.179),(.01,-.401,3.153)],.012,gold2)
+            strand('Tiara',[(0,.043,3.265),(.082,.026,3.195),(.155,-.029,3.237),(.191,-.092,3.194)],.009,gold)
+            for j in range(5):
+                a=math.tau*j/5
+                rider(ball('Blossom',(sign*.208,-.139+.036*math.cos(a),3.184+.036*math.sin(a)),(.021,.028,.028),rose,12))
+            rider(ball('Pollen',(sign*.227,-.139,3.184),(.017,.018,.018),gold2,12))
+            # Pin the hands to the ends of the reins. Blend the bridle arm from elbow to wrist.
+            rider(ball('Puffed sleeve',(sign*.198,-.21,2.747),(.093,.116,.111),shirt,20))
+            strand('Sleeve',[(.213,-.212,2.765,1.08),(.248,-.189,2.652),(.279,-.136,2.507,.87)],.079,jacket)
+            arm=strand('Arm',[(.277,-.154,2.539,.91),(.286,-.091,2.498),(.29,.112,2.452,.71)],.068,jacket)
+            grip=arm.vertex_groups.new(name='Iskra')
+            for v in arm.data.vertices:
+                w=max(0,min(1,(v.co.y+.136)/.24))
+                grip.add([v.index],w,'REPLACE')
+                arm.vertex_groups['Rider'].add([v.index],1-w,'REPLACE')
+            coat(ball('Cuff',(sign*.29,.104,2.457),(.062,.04,.063),gold2,16))
+            coat(ball('Glove',(sign*.285,.165,2.437),(.055,.067,.057),boot,16))
+            coat(ball('Thumb',(sign*.247,.18,2.467),(.025,.037,.023),boot,12))
+            strand('Thigh',[(.133,-.268,2.341,1.21),(.33,-.134,2.246,1.01),(.504,.024,2.086,.91),(.547,.034,2.004,.74)],.117,pants,'Iskra')
+            coat(ball('Knee',(sign*.546,.029,2.007),(.088,.103,.097),pants,16))
+            strand('Boot',[(.553,.023,2.017,.94),(.587,-.037,1.893),(.603,-.136,1.711,.72)],.094,boot,'Iskra')
+            coat(ball('Boot top',(sign*.569,.007,1.975),(.103,.115,.049),tack,18))
+            coat(ball('Boot button',(sign*.668,.007,1.976),(.014,.019,.018),gold,12))
+            coat(ball('Toe',(sign*.608,-.057,1.707),(.081,.167,.065),boot,20))
+            coat(ball('Sole',(sign*.608,-.054,1.664),(.084,.172,.022),tack,16))
+            # Two curved, leaf-like lobes for each side. The veins follow the surface UVs.
+            for top in [True,False]:
+                vs=[];uv=[];faces=[];n=10
+                for i in range(29):
+                    t=i/28
+                    w=(.215 if top else .156)*math.sin(t*math.pi)**.72*(.82+.44*t)
+                    for j in range(n+1):
+                        u=j/n;d=w*(2*u-1)
+                        x=.082+(.587*t+.065*math.sin(math.pi*t)-.793*d if top else .58*t+.31*d)
+                        z=2.675+(.87*t+.608*d if top else -.293*t+.942*d+.066*math.sin(math.pi*t))
+                        y=-.388-(.478 if top else .533)*t-.064*math.sin(math.pi*t)*(1-(2*u-1)**2)
+                        vs.append((sign*x,y,z));uv.append((u,1-t))
+                        k=len(vs)-1
+                        if i*j:faces.append((k-n-2,k-n-1,k,k-1))
+                fabric('Wings',vs,uv,faces,wings,'Wing'+side)
+        rider(ball('Dewdrop',(0,.052,3.212),(.03,.022,.042),jewel,16))
+        for j in range(3):
+            points=[]
+            for i in range(26):
+                t=i/25;a=t*4.8*math.pi+math.tau*j/3
+                points.append((.054*math.sin(a)*(1-.55*t)+.038*math.sin(5*t),-.373-.125*t+.031*math.cos(a),3.09-.581*t,1.05-.45*t))
+            rider(tube('Braid',points,.052,hair if j==0 else lightHair,2))
+        for j in range(3):
+            t=.19+j*.274
+            x=.038*math.sin(5*t);y=-.468-.125*t;z=3.09-.581*t
+            for k in range(5):
+                a=math.tau*k/5
+                rider(ball('Braid petal',(x+.021*math.cos(a),y,z+.021*math.sin(a)),(.015,.009,.015),gold2,12))
+            rider(ball('Heart',(x,y-.012,z),(.012,.008,.012),jewel,12))
+        rider(ball('Tie',(-.036,-.49,2.53),(.058,.059,.03),gold,16))
+        rider(tube('Tassel',[(-.036,-.49,2.537),(-.026,-.528,2.469),(0,-.531,2.401,.06)],.05,hair))
     def pose(p,kind):
         a=p*math.tau
         swing={'Stój':.013,'Stęp':.28,'Kłus':.41,'Galop':.56,'Skok':0}[kind]
@@ -478,7 +479,7 @@ def horse():
         return values
     for name,length in [('Stój',55),('Stęp',31),('Kłus',22),('Galop',18),('Skok',20)]:
         clip(r,name,length,lambda p,k=name:pose(p,k))
-    export('lila-i-iskra.glb')
+    export('echo.glb' if echo else 'lila-i-iskra.glb')
 
 
 def creature(kind):
@@ -536,6 +537,10 @@ def creature(kind):
     export(['troll.glb','chochlik.glb','smok.glb'][kind])
 
 
-horse()
-for kind in range(3):
-    creature(kind)
+import sys
+if "--echo" in sys.argv:
+    horse(True)
+else:
+    horse()
+    for kind in range(3):
+        creature(kind)

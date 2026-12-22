@@ -1,3 +1,4 @@
+import {charm} from './guard.mjs';
 import './boot.mjs';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
@@ -107,7 +108,7 @@ for(const gem of CRYSTALS){
   qa.teleport({x:gem.x,z:gem.z+6,yaw:0});run(.45);
   const name='gem-'+gem.id;
   assert.ok(played(name).some(s=>s.volume>0&&s.volume<.4),'quiet hint '+name);
-  qa.teleport({...gem,yaw:0});run(.10);key('KeyE');run(.15);key('KeyE',false);
+  qa.teleport({...gem,yaw:0});run(.10);charm(gem,key,run,qa);
   assert.ok(qa.state.crystals.includes(gem.id),'collected '+name);
   assert.equal(played(name).filter(s=>s.volume>.6).length,1);
 }

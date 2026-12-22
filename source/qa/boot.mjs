@@ -18,7 +18,7 @@ registerHooks({
     if(url===asURL(path(dist,'game.js'))){
       return {format:'module',shortCircuit:true,
         source:readFileSync(path(dist,'game.js'),'utf8')+
-        '\nexport const qa={cam:camera,collider:()=>collider,decorations,horseGroup:horse,scene,state,p,controls,teleport,loot:()=>loot,world:()=>world,tryMove,ready:()=>ready,elapsed:()=>elapsed,horseActions,horse:()=>horseAction};'};
+        '\nexport const qa={adventure:()=>adv,ui,guideTo,cam:camera,collider:()=>collider,decorations,horseGroup:horse,scene,state,p,controls,teleport,loot:()=>loot,world:()=>world,tryMove,ready:()=>ready,elapsed:()=>elapsed,horseActions,horse:()=>horseAction};'};
     }
     return next(url,ctx);
   }

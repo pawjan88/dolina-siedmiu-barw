@@ -1,3 +1,4 @@
+import {charm} from './guard.mjs';
 import './boot.mjs';
 import { hedgeClearance,riderRadius } from '../../dist/garden.js';
 import assert from 'node:assert/strict';
@@ -56,8 +57,8 @@ el('close').click();
 for(const g of CRYSTALS){
   qa.teleport({x:g.x+(g.dx||0),z:g.z+(g.dz||0),yaw:0});run(.10);
   assert.ok(!qa.state.crystals.includes(g.id),'shield must block '+g.id);
-  assert.match(el('prompt-label').textContent,/duszka/);
-  key('KeyE');run(.15);key('KeyE',false);
+  assert.match(el('prompt-label').textContent,/dusz(ka|ek)/i);
+  charm(g,key,run,qa);
   assert.ok(qa.state.quests.includes('guard-'+g.id));
   assert.ok(qa.state.crystals.includes(g.id),g.id);
   run(2.1);
@@ -106,6 +107,8 @@ for(const a of ITEMS.filter(a=>a.type==='star')){
 }
 assert.equal(el('stars').textContent,'21 / 21');assert.ok(qa.state.owned.includes('wreath'));
 test('Full star counter and wreath');
+const {flight}=await import('../../dist/story.js');
+assert.ok(flight({items:qa.state.items,quests:[]}), 'all stars allow early flight');
 el('pause-button').click();doc.querySelector('[data-do="measure"]').click();
 run(3);assert.equal(el('meter').hidden,false);el('pause-button').click();run(4);el('close').click();
 run(16);assert.equal(el('meter').hidden,false);run(1.5);assert.equal(el('meter').hidden,true);

@@ -206,7 +206,7 @@ export function targetFor(x,z,yaw,targets,range=18,visible=()=>true) {
 }
 export const hairColour=value=>typeof value==='string'&&/^#[a-f0-9]{6}$/i.test(value)?value.toLowerCase():'natural';
 export const defaultSave = ({sound=true,quality='auto'}={}) => ({
-  version:2,items:[],crystals:[],quests:[],owned:['none'],wear:[],maneColor:'natural',tailColor:'natural',safe:{...START},sound,quality,started:false
+  version:2,bestFlight:0,items:[],crystals:[],quests:[],owned:['none'],wear:[],maneColor:'natural',tailColor:'natural',safe:{...START},sound,quality,started:false
 });
 export function readSave(storage) {
   const fallback=defaultSave();
@@ -233,6 +233,7 @@ export function readSave(storage) {
     if(typeof data.sound==='boolean') fallback.sound=data.sound;
     if(['auto','light','high'].includes(data.quality)) fallback.quality=data.quality;
     // Older saves can contain rewards without an explicit started flag.
+    if(Number.isFinite(data.bestFlight)&&data.bestFlight>0)fallback.bestFlight=data.bestFlight;
     fallback.started=!!(data.started||fallback.items.length||fallback.crystals.length||fallback.quests.length||fallback.owned.length>1);
   } catch { return fallback; }
   return fallback;

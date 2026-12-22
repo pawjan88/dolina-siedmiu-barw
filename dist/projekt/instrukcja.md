@@ -1,16 +1,49 @@
 # Lila i Iskra – Dolina Siedmiu Barw
 
+**[Zagraj w przeglądarce bez logowania](https://pawjan88.github.io/dolina-siedmiu-barw/)** · [Poprzednia wersja na Sites](https://lila-i-iskra-gra.przestrze-ro-0078.chatgpt.site/) · [Sterowanie](#sterowanie) · [Testy](TESTY.md) · [Licencje](licenses/ZASOBY.md)
+
+[![Lila i Iskra w Dolinie Siedmiu Barw](dist/projekt/jazda.webp)](https://pawjan88.github.io/dolina-siedmiu-barw/)
+
 Przygodowa gra 3D po polsku. Z Łąki Motyli możesz pojechać do Szepczącego Lasu, nad Jezioro Luster, na Kryształowe Wzgórza lub do Zamku Siedmiu Barw. Możesz jechać na przełaj i w każdej chwili zawrócić. Gra korzysta z WebGL 2 i Three.js r180. Zasoby, w tym dźwięk, znajdują się w projekcie. W trakcie gry serwer dostarcza jedynie pliki statyczne.
+
+## Wersja 12 · Ostatnia nuta
+
+Wiatr uciszył Echo, siostrę Iskry. Lila szuka jej głosu w siedmiu rozdziałach. Wybierz **Dziennik** lub naciśnij **J**, aby przeczytać podpowiedzi i wyznaczyć drogę. Świetliki na ziemi pokazują trasę wokół przeszkód. Strzałka przy celu wskazuje jego kierunek w linii prostej.
+
+- Pomóż trollowi, znajdź trzy nasiona i zasadź je tęczą na polanie. Odszukaj chochlika i dąb. W Lesie Księżycowym zapal trzy lampiony w kolejności liczby iskierek.
+- Po spotkaniu z Migotkiem odwiedź smoka. Powtórz jego melodię na kolorowych kryształach. W labiryncie otwórz dwie bramy, odnajdź Kalinę, a potem zajrzyj do biblioteki.
+- Znajdź pieczęcie przy bocznych księgach. Za tajnymi drzwiami kryje się wskazówka, która prowadzi do Lodowego Królestwa i Zatopionego Miasta.
+- Siedem kryształów doliny można zebrać w dowolnym momencie. Przejedź przez tęczę do końca, aby odblokować skrzydła. Komplet 21 gwiazdek pozwala wystartować wcześniej. Do spotkania z Echo potrzebujesz także nut z obu krain i przejazdu przez most.
+- Zagraj przy dzwonach na Wyspie Wiatru, Wyspie Zorzy i Wyspie Sióstr. Po ukończeniu pozostałych rozdziałów zagraj jeszcze raz na Wyspie Sióstr. Po finale możesz dalej podróżować.
+
+### Pierwszy lot
+
+W dzienniku wybierz **Wypróbuj lot**. Iskra wystartuje naprzeciwko pierwszej wyspy. Leć prosto, zwolnij nad łąką wyspy i naciśnij **F**, aby wylądować. Próbny lot nie zalicza dzwonów. Po odblokowaniu skrzydeł możesz wybrać w dzienniku wyspę, żeby ustawić kierunek lotu. Leć przez wir nad doliną, by nabrać prędkości. W wyścigu liczy się przelot przez sześć złotych obręczy po kolei.
+
+W dzienniku znajdziesz też liczbę gwiazdek w każdej okolicy, drogę do kolejnej gwiazdki i wybór pogody. Nagrody za 4, 8, 12, 16 i 21 gwiazdek to wianek, szybszy galop, podwójny skok, świetlista grzywa i skrzydła zorzy. Podwójnego skoku uczy też smok. Domyślny sześciominutowy cykl łączy dzień, deszcz, tęczę, zachód i noc.
+
+Gra zachowuje dotychczasowe zapisy z tego samego adresu i profilu przeglądarki. Po odświeżeniu wracasz do ostatniej bezpiecznej pozycji w dolinie. Odkrycia z dodatkowych krain, dzwony i rekord wyścigu pozostają w zapisie.
 
 ## Uruchomienie
 
-Rozpakuj obie paczki w tym samym katalogu. Druga zawiera materiały Meshy i tekstury 4K. Zachowaj ścieżkę `dist/assets`. Następnie uruchom poniższe polecenie w katalogu projektu.
+Po sklonowaniu repozytorium lub rozpakowaniu archiwum z GitHuba masz wszystkie pliki, w tym modele, dźwięki i tekstury 4K. Uruchom serwer w katalogu głównym projektu. Wystarczy Python 3.
 
 ```sh
 python3 -m http.server 3000 --directory dist
 ```
 
-Otwórz http://localhost:3000 w aktualnej przeglądarce z WebGL 2 i obsługą DecompressionStream. Żeby zagrać na tablecie w tej samej sieci, otwórz adres IP komputera z dopiskiem `:3000`. Na Sites katalogiem publikacji jest `dist`.
+Otwórz http://localhost:3000 w aktualnej przeglądarce z WebGL 2 i obsługą DecompressionStream. Żeby zagrać na tablecie w tej samej sieci, otwórz adres IP komputera z dopiskiem `:3000`. Zapis gry jest lokalny w przeglądarce. GitHub Pages i zapasowa strona na Sites mają osobne zapisy. Aby kontynuować wyprawę, wróć na stronę, na której ją rozpoczęto.
+
+## Wersja dla graczy
+
+GitHub Pages udostępnia grę z katalogu głównego gałęzi `gh-pages`. Pełny kod, galeria i pliki do pobrania są dostępne w publicznej gałęzi `main`. Aby przygotować stronę dla graczy, uruchom poniższe polecenie w katalogu głównym repozytorium.
+
+```sh
+python3 source/public_game.py public-game
+python3 -m http.server 3000 --directory public-game
+```
+
+Skrypt wymaga nowego lub pustego katalogu docelowego. Kopiuje pliki gry i dodaje licencje. Aby opublikować nową wersję, skopiuj zawartość `public-game/` do katalogu głównego gałęzi `gh-pages`, zachowaj plik `.nojekyll` i wypchnij zmiany na GitHub. Zapasową stronę na Sites aktualizuje się osobno.
 
 ## Wróżka Lila i dźwięki doliny
 
@@ -33,6 +66,11 @@ Z doliny wrócisz do tego menu przez pauzę i przycisk „Ekran startowy”.
 | Tęcza | E lub lewy przycisk myszy na widoku gry | Przycisk z tęczą |
 | Pauza i ustawienia jakości | Esc lub ikona pauzy | Ikona pauzy |
 | Stajnia i ozdoby | Ikona domku | Ikona domku |
+| Dziennik i lot próbny | J | Dziennik |
+| Start lub lądowanie | F | Leć lub Ląduj |
+| Wznoszenie i opadanie | Przytrzymaj spację lub Q | W górę lub W dół |
+| Wyjście z dodatkowej krainy | F | Wróć |
+| Powrót z lotu do doliny | J i Wróć do doliny | Dziennik i Wróć do doliny |
 
 Klawisz ↑ lub W prowadzi Iskrę do przodu, a ↓ lub S pozwala cofać. Skręcaj za pomocą ← i → lub A i D. Na komputerze możesz też przytrzymać myszą jeden z przycisków kierunku w lewym dolnym rogu.
 
@@ -51,7 +89,7 @@ Gra od razu zapisuje zmiany. Przy pierwszym wczytaniu dawnego zapisu zachowuje z
 1. Naciśnij przycisk z trójkątem i rusz w stronę gwiazdki. Zbierzesz ją, gdy tylko do niej podjedziesz. Tak samo zbiera się perły, podkowy i skrzynie. Złota gwiazdka w lewym górnym rogu pokazuje liczbę zebranych gwiazdek i ich łączną liczbę, np. 4 / 21.
 2. Skieruj Iskrę w stronę trolla i dotknij tęczy, żeby odzyskał kolory. Przytrzymaj przycisk, aby przedłużyć działanie czaru. Mocy zawsze wystarczy. Gdy w pobliżu nie ma celu, na ziemi wyrastają kwiaty.
 3. Minimapa w prawym górnym rogu pokazuje położenie Iskry i kierunek jazdy. Dotknij jej, żeby powiększyć mapę. Wybierz brakujący kryształ na mapie lub na liście u góry ekranu. Świetliki pokażą drogę. Wybierz ten sam kryształ ponownie, żeby je ukryć.
-4. Każdego kryształu pilnuje skrzydlaty duszek. Gdy zobaczysz błyszczącą bańkę, użyj tęczy. Duszek odzyska kolor, a bańka zniknie. Podjedź do kryształu. Możesz też najpierw podjechać do bańki i dopiero wtedy dotknąć tęczy.
+4. Każdego kryształu pilnuje skrzydlaty duszek. Przeczytaj podpowiedź na ekranie. Jednemu wystarczy pojedynczy czar, do drugiego trzeba się zbliżyć. Duszek echa wymaga dwóch osobnych czarów, a duszek wiatru reaguje na tęczę podczas skoku. Duszek odzyska kolor, a bańka zniknie. Podjedź do kryształu. Możesz też najpierw podjechać do bańki i dopiero wtedy dotknąć tęczy.
 5. Po zebraniu siedmiu kryształów otwórz mapę lub listę i wybierz „Wjedź na wielką tęczę”. Iskra stanie przy wjeździe. Przytrzymaj ↑ lub W aż do zjazdu na ziemię. Iskra sama podąży za łukiem. Od strony wodospadu ustaw się przodem do tęczy i tak samo wróć przez bramę zamku.
 
 Gra zapisuje nagrody, ozdoby i ostatnie bezpieczne miejsce w pamięci lokalnej przeglądarki. Używaj tego samego adresu, urządzenia i profilu. Jeśli w zapisanym miejscu Iskra nachodzi na drzewo, żywopłot lub ścianę, gra poszuka w pobliżu wolnego miejsca. Przy wczytywaniu zapisu sprzed wprowadzenia obecnego terenu wróci na łąkę. W obu przypadkach zachowa nagrody.
@@ -88,6 +126,8 @@ W pauzie wybierz „Zmierz płynność · 20 s”. Jedź przez interesujący Ci�
 - `dist/game.js` obsługuje jazdę, kamerę, animacje, sterowanie, stworzenia i postęp.
 - `dist/valley.js` oblicza wysokość terenu, obsługuje kolizje i zapis. `dist/trail.js` wyznacza trasę świetlików.
 - `dist/world.js` i `dist/scenery.js` rysują świat. `dist/terrain-data.js`, `dist/landmarks.js` i `dist/assets/valley.bin` zawierają dane wyeksportowane z Blendera.
+- `dist/adventure.js` steruje lotem, zagadkami i finałem. `dist/story.js` opisuje rozdziały i nagrody, a `dist/journal.js` tworzy dziennik.
+- `dist/art.js`, `dist/realms.js` i `dist/wonders.js` budują skrzydła, wyspy, dodatkowe krainy i pogodę w Three.js.
 - `dist/effects.js`, `dist/audio.js` i `dist/interface.js` odpowiadają za efekty, dźwięk i interfejs.
 - `source/make_models.py` generuje modele GLB i animacje szkieletowe w Blenderze. `source/make_materials.py` tworzy mapy sierści i tkaniny przy użyciu NumPy i Pillow. `source/make_audio.py` przygotowuje polskie nagrania przy użyciu Piper i FFmpeg.
 - `licenses/` zawiera informacje o źródłach i licencjach. Wyniki testów znajdziesz w `TESTY.md`.
@@ -99,6 +139,7 @@ Gra zawiera gotowe pliki. Aby ponownie wygenerować modele i animacje w Blenderz
 ```sh
 blender -b --factory-startup --python-exit-code 1 -P source/make_models.py
 blender -b --python-exit-code 1 -P source/bake_coat.py -- dist/assets/lila-i-iskra.glb dist/assets/lila-i-iskra.glb
+blender -b --factory-startup --python-exit-code 1 -P source/make_models.py -- --echo
 node source/make_wings.cjs
 ```
 
@@ -108,9 +149,13 @@ Skrypt dźwiękowy wymaga NumPy, SciPy i FFmpeg. Pobierz dwa nagrania wskazane w
 python3 source/make_sounds.py Bourne_Woods_2020-05-07_0750.mp3 Wiehern.ogg
 ```
 
+Dodatkowe 23 kwestie w wersji 12 można odtworzyć poleceniem `python3 source/voices12.py pl_PL-gosia-medium.onnx`. Potrzebne są moduł `piper_tts`, FFmpeg i pliki modelu Gosia.
+
 ## Edycja świata w Blenderze
 
-Paczki zawierają gotowy eksport i skrypty do budowy sceny. Edytowalny plik .blend można wygenerować osobno. W katalogu projektu pobierz oryginalne mapy Poly Haven i zbuduj scenę w Blenderze 4.3.
+[Otwórz scenę doliny z labiryntem](art/blender/Dolina-Siedmiu-Barw.blend) w Blenderze 4.3. Zachowaj oryginał. Po edycji zapisz kopię w folderze `blender-output` pod nazwą `Dolina-Siedmiu-Barw.blend`.
+
+Jeśli chcesz wygenerować scenę od początku, pobierz mapy Poly Haven i uruchom generator z katalogu głównego projektu.
 
 ```sh
 python3 source/photos.py
@@ -127,7 +172,7 @@ blender -b blender-output/Dolina-Siedmiu-Barw.blend -P source/export_valley.py
 
 W folderze `dist/assets` znajdziesz 22 grafiki WebP z nazwami zaczynającymi się od `m-`. Siedem z nich odpowiada kryształom. Pozostałe służą do wykończenia postaci, siodła, grzywy, stajni, bram, fontanny i skarbów. Pliki te są już gotowe do gry. Podczas gry przeglądarka nie łączy się z Meshy.
 
-Własne próbki PNG można przygotować poleceniem `node source/pack_meshy.cjs ścieżka/do/próbek` z zainstalowanym ImageMagick. Przykładowo plik `cap.png` odpowiada materiałowi `m-cap.webp`. Skrypt pomija brakujące próbki. Plik `dist/surfaces.js` dobiera kolory i połysk powierzchni. Plik `dist/shadows.js` obsługuje bufor cieni nieruchomych obiektów.
+Repozytorium zawiera [22 obrazy źródłowe PNG](art/meshy). Aby odtworzyć z nich tekstury, użyj `node source/pack_meshy.cjs art/meshy`. Własne próbki PNG można przygotować poleceniem `node source/pack_meshy.cjs ścieżka/do/próbek` z zainstalowanym ImageMagick. Przykładowo plik `cap.png` odpowiada materiałowi `m-cap.webp`. Skrypt pomija brakujące próbki. Plik `dist/surfaces.js` dobiera kolory i połysk powierzchni. Plik `dist/shadows.js` obsługuje bufor cieni nieruchomych obiektów.
 
 ## Grafika i wydajność
 

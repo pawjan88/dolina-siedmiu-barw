@@ -35,14 +35,20 @@ export function makeUI(state, callbacks){
     $('collection').setAttribute('aria-label','Kryształy, zebrano '+state.crystals.length+' z 7');
   }
 
+  const pending=[];
   function flash(text,symbol='star',ms=2550){
     const notice=$('notice');
+    if(notice.classList.contains('show')){
+      if(pending.length>=4)pending.shift();
+      if(!pending.some(row=>row[0]===text))pending.push([text,symbol,ms]);
+      return;
+    }
     notice.replaceChildren();
     const prefix=document.createElement('span');prefix.innerHTML=icon(symbol);
     notice.append(prefix, document.createTextNode(text));
     notice.classList.add('show');
     clearTimeout(noticeTimer);
-    noticeTimer=setTimeout(()=>notice.classList.remove('show'),ms);
+    noticeTimer=setTimeout(()=>{notice.classList.remove('show');if(pending.length)flash(...pending.shift())},ms);
   }
   function toggleSound(){
     state.sound=!state.sound;callbacks.sound();sync();
@@ -136,11 +142,13 @@ export function makeUI(state, callbacks){
   });
   function open(which,point){
     if(overlay.hidden)focusBefore=document.activeElement;
-    meter.reset();dialog=which;overlay.hidden=false;panel.classList.toggle('wide',which==='map');
+    meter.reset();dialog=which;overlay.hidden=false;panel.classList.toggle('wide',which==='map'||which==='journal');panel.scrollTop=0;
     overlay.classList.toggle('stable-view',which==='stable');
     const title=(t)=>'<h2 id="panel-title">'+t+'</h2>';
     const row=(name,text)=>'<div class="help-row">'+icon(name)+'<span>'+text+'</span></div>';
-    if(which==='new-game'){
+    if(which==='journal'||which==='tune'){
+      content.innerHTML=callbacks.menu(which);
+    }else if(which==='new-game'){
       content.innerHTML=title('Zacząć od nowa?')+
         '<p id="restart-warning">Nowa gra zastąpi obecny zapis. Stracisz zebrane skarby i ozdoby. Wszystkie zadania zaczniesz od początku.</p>'+
         '<div class="restart-actions"><button class="primary" data-do="cancel">Anuluj</button>'+
@@ -149,6 +157,8 @@ export function makeUI(state, callbacks){
       cover.inert=true;
     } else if(which==='help'){
       content.innerHTML=title('Jak grać?')+
+        row('compass','<strong>J otwiera dziennik.</strong> Wybierz zadanie lub lot próbny. W nowych krainach F pozwala wrócić.')+
+        row('rainbow','<strong>F rozkłada skrzydła.</strong> W locie spacja wznosi, Q obniża lot, a F rozpoczyna lądowanie. Zdobądź 21 gwiazdek lub przejedź przez tęczę.')+
         row('move','<strong>Jedź, dokąd chcesz.</strong> Strzałki ↑ ← ↓ →, WASD lub joystick.')+
         row('jump','<strong>Przeskakuj przeszkody.</strong> Dotknij przycisku skoku lub naciśnij spację.')+
         row('rainbow','<strong>Przywracaj kolory.</strong> Dotknij tęczy, naciśnij E lub użyj lewego przycisku myszy.')+
@@ -218,6 +228,8 @@ export function makeUI(state, callbacks){
   content.addEventListener('click',e=>{
     const button=e.target.closest('button');
     if(!button)return;
+    if(button.dataset.travel){close();callbacks.navigate(button.dataset.travel);return}
+    if(button.dataset.note){callbacks.note(button.dataset.note);return}
     if(dialog==='stable'&&button.dataset.wear){
       callbacks.wear(button.dataset.wear);syncLook();return;
     }
@@ -270,8 +282,9 @@ export function makeUI(state, callbacks){
       play.disabled=newGame.disabled=false;$('play-status').hidden=true;
       startButtons();
     },
+    clearNotices(){pending.length=0;clearTimeout(noticeTimer);$('notice').classList.remove('show')},
     reset(){
-      clearTimeout(noticeTimer);$('notice').classList.remove('show');
+      this.clearNotices();
       lastRegion=-1;this.prompt(null);sync();
     },
     error(message){
@@ -279,6 +292,7 @@ export function makeUI(state, callbacks){
       $('play-label').textContent='Gra niedostępna';
       $('load-error').textContent=message;$('load-error').hidden=false;
     },
+    resetRegion(){lastRegion=-1},
     region(i,voice=false){
       if(lastRegion===i)return;
       $('region').textContent=REGIONS[i].name;

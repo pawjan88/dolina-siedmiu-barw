@@ -1,3 +1,4 @@
+import {charm} from './guard.mjs';
 import './boot.mjs';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
@@ -97,7 +98,7 @@ for(const [x,z,yaw] of [[29,-101,0],[35,-106,0],[35,-125,Math.PI],[47,-125,Math.
 test('Turn and leave five tight corridors in either direction');
 // Unlock the bridge with real guard interactions.
 for(const g of CRYSTALS){
-  qa.teleport({...g,yaw:0});key('KeyE');run(.18);key('KeyE',false);
+  qa.teleport({...g,yaw:0});charm(g,key,run,qa);
 }
 for(const reverse of [false,true])for(const hz of [15,30,60])for(const offset of [0,.38,-.38]){
   const a=rainbowPoint(reverse?1:0),b=rainbowPoint(reverse?0:1);
@@ -107,6 +108,7 @@ for(const reverse of [false,true])for(const hz of [15,30,60])for(const offset of
   let on=false,exit=false,peak=0,worst=0;
   for(let i=0;i<hz*14;i++){
     frame(hz);
+    if(qa.adventure().cinema){el('skip12').click();key(k)}
     if(p.deck){
       assert.ok(!exit,'mounted again');
       on=true;peak=Math.max(peak,p.y);worst=Math.max(worst,rainbowRoute(p.x,p.z).d);

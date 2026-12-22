@@ -1,5 +1,6 @@
+import {islands,landmarks} from './story.js';
 import {paintGarden} from './garden.js';
-import { CRYSTALS, PATHS, BRIDGES, LAKE, rainbowPath } from './valley.js';
+import { ITEMS, CRYSTALS, PATHS, BRIDGES, LAKE, rainbowPath } from './valley.js';
 
 // Keep the north-up map static while riding. Only the player arrow moves.
 export const mapX=x=>150+x*1.35;
@@ -22,7 +23,7 @@ export function miniMap(button,state){
     g.closePath();g.fillStyle=color;g.fill();
     if(edge){g.lineWidth=w;g.strokeStyle=edge;g.stroke();}
   };
-  function draw(goal){
+  function draw(goal,air){
     const grass=g.createLinearGradient(0,0,48,300);
     grass.addColorStop(0,'#88ac88');grass.addColorStop(.55,'#99c180');grass.addColorStop(1,'#e6d994');
     g.fillStyle=grass;g.fillRect(0,0,300,300);
@@ -58,6 +59,15 @@ export function miniMap(button,state){
       const path=rainbowPath.map(v=>[v.x,v.z]);
       line(path,'#a94db4',8);line(path,'#ffb167',5);line(path,'#fff6bd',2);
     }
+    if(air){
+      for(const [i,a] of islands.entries()){
+        oval(a.x,a.z,a.r,a.r,'#ecfbff');oval(a.x,a.z,a.r-2,a.r-2,'#83ba9f');
+        oval(a.x,a.z,4,4,state.quests.includes('bell'+i)?'#ffef88':'#863065');
+      }
+      return;
+    }
+    const target=[...landmarks,...ITEMS].find(a=>a.id===goal);
+    if(target){oval(target.x,target.z,6,6,'#ffe58f');oval(target.x,target.z,3,3,'#9b2861')}
     for(const a of CRYSTALS){
       if(state.crystals.includes(a.id))continue;
       const x=X(a.x),y=Z(a.z);
@@ -66,8 +76,8 @@ export function miniMap(button,state){
     }
   }
   return (p,goal)=>{
-    const stamp=state.crystals.join(',')+':'+(goal||'');
-    if(stamp!==previous){draw(goal);previous=stamp;}
+    const stamp=String(p.air)+state.quests.length+state.crystals.join(',')+':'+(goal||'');
+    if(stamp!==previous){draw(goal,p.air);previous=stamp;}
     const pos='translate('+((X(p.x)/3).toFixed(2))+'%, '+((Z(p.z)/3).toFixed(2))+'%)';
     const turn='rotate('+(-p.yaw).toFixed(3)+'rad)';
     if(pose===pos+turn)return;

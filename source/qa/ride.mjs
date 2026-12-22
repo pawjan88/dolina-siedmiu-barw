@@ -43,6 +43,7 @@ for(const i of [0,1,4,5,6,2,3]){
  console.log('Start',g.name,'route',guide.route(p,400).length);
  for(let n=0;n<30*93&&!qa.state.crystals.includes(g.id);n++){
    if(distance(p.x,p.z,g)<6&&!qa.state.quests.includes('guard-'+g.id)){
+     if(['jade','aquamarine'].includes(g.id)&&p.jump===0){pointer('jump','down',16);pointer('jump','up',16)}
      pointer('rainbow','down',15);pointer('rainbow','up',15);
    }
    const line=guide.route(p,8);

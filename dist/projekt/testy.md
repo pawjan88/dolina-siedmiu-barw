@@ -10,6 +10,13 @@ npm ci --ignore-scripts
 npm test
 ```
 
+## Wersja 12 · Ostatnia nuta
+
+- `adventure.mjs` sprawdza trasę świetlików do każdego celu, lot próbny, zmianę wysokości, lądowanie i powrót. Symuluje siedem rozdziałów. Ustawia Iskrę przy wybranych punktach doliny, następnie steruje nią w dodatkowych krainach, na moście i w locie. Sprawdza też błędną kolejność lampionów i nut, drugie wybicie, trzy dzwony, finał, swobodną jazdę, wyścig i odczyt rekordu z zapisu.
+- `ride.mjs` prowadzi Iskrę od startu przez wszystkie kryształy bez przenoszenia jej między kryształami. `guard.mjs` testuje różne reakcje duszków. `exits.mjs` powtarza przejazdy po moście w obu kierunkach.
+- W Chromium z Playwright sprawdzono renderowanie pięciu dodatkowych lokacji, lot i lądowanie, scenę z Echo, obręcze i zmianę pory dnia. Do podglądu odległych scen służyły przygotowane stany gry i ręczne kroki symulacji w kopii testowej. Publiczna gra uruchamia się ze standardową pętlą animacji.
+- Komputer testowy renderuje programowo. Wyniki tej serii dotyczą działania gry. Poniższe pomiary wydajności i wcześniejsze widoki dotyczą poprzednich wydań.
+
 ## Nowe materiały i wydajność
 
 ### Chromium i wybór karty

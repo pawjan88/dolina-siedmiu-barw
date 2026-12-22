@@ -2,6 +2,8 @@
 from html import escape
 from pathlib import Path
 import re
+import json
+from hashlib import sha256
 import shutil
 import sys
 
@@ -30,6 +32,21 @@ if html.count(old) != 1:
 html = html.replace(old, 'href="licencje/">Licencje</a>')
 if 'projekt/' in html:
     sys.exit('Wykryto odnośnik do katalogu projektu.')
+# Give returning players a consistent module graph even if their browser
+# cached the previous release. Models, voices and vendor libraries keep URLs.
+scripts = sorted(DIST.glob('*.js'))
+stamp = sha256(b''.join(p.read_bytes() for p in [*scripts, DIST / 'style.css'])).hexdigest()[:10]
+pattern = r'<script type="importmap">(.*?)</script>'
+def versioned(match):
+    data = json.loads(match[1])
+    for script in scripts:
+        name = './' + script.name
+        data['imports'][name] = name + '?v=' + stamp
+    return '<script type="importmap">' + json.dumps(data, separators=(',', ':')) + '</script>'
+html = re.sub(pattern, versioned, html)
+html = html.replace('href="style.css"', f'href="style.css?v={stamp}"')
+for name in ['icons.js', 'game.js']:
+    html = html.replace(f'src="{name}"', f'src="{name}?v={stamp}"')
 (OUT / 'index.html').write_text(html, encoding='utf-8')
 
 credits = OUT / 'licencje'
