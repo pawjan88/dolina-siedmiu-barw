@@ -8,6 +8,7 @@ import {$} from './interface.js';
 import {book,tune} from './journal.js';
 
 const clamp=T.MathUtils.clamp,damp=T.MathUtils.damp;
+const touch=matchMedia('(pointer:coarse)').matches,keyHint=(text,key)=>touch?text:text+' · '+key;
 const song=[0,2,1],pitches=[523.25,659.26,784];
 export function createAdventure({scene,world,horse,ambient,p,state:s,audio,ui,loader,controls:c,collider,save,
  teleport,guideTo,goal,bridge,chime,driving,gait,resetInput,effects,hair}){
@@ -16,6 +17,7 @@ export function createAdventure({scene,world,horse,ambient,p,state:s,audio,ui,lo
  const cache={},done=k=>has(s,k),dist=a=>distance(p.x,p.z,a),near=(a,d)=>dist(a)<d;
  let room=null,time=0,air=false,trial=false,landing=null,dock=null,bank=0,selected=0,race=-1,start=0,wind=0;
  let nextTrail=0;
+ const tall=world.obstacles.filter(o=>o.height>9).map(o=>({x:o.x,z:o.z,r:o.r+1.6,top:height(o.x,o.z)+o.height}));
  let paired='',pairUntil=0,deck=-1,sequence=0,cinema=0,ending=false,echo,echoMixer,narrateUntil=0;
  let turnAngle=null,lastAngle=null,vx=0,vz=0,stepAt=0,help='',hintAt=0,daylight=1,aim=0,lastText='',line=null,unlocked=false;
  const point=id=>landmarks.find(a=>a.id===id);
@@ -72,7 +74,11 @@ export function createAdventure({scene,world,horse,ambient,p,state:s,audio,ui,lo
      $('score12').textContent='Różowy → Złoty → Błękitny';return;
    }
    audio.tone(pitches[+n],0,.55,.13);
-   if(+n!==song[sequence]){sequence=0;$('score12').textContent='Spróbuj od początku · różowy, złoty, błękitny';return}
+   if(+n!==song[sequence]){
+    // The wrong note may already be the first one of a new attempt.
+    sequence=Number(+n===song[0]);
+    $('score12').textContent=sequence?'Od nowa. Dobrze!  1 / 3':'Spróbuj od początku · różowy, złoty, błękitny';return;
+   }
    sequence++;$('score12').textContent='Dobrze!  '+sequence+' / 3';
    if(sequence===3){ui.close();flag('song');say('song');sparkle()}
  }
@@ -157,6 +163,7 @@ export function createAdventure({scene,world,horse,ambient,p,state:s,audio,ui,lo
  function startFlight(kind){
    const isRace=kind==='race',practice=kind==='practice';
    if(!practice&&!flight(s))return;
+   if(p.deck){ui.flash('Najpierw zjedź z tęczy','rainbow');return}
    audio.quiet();
    guideTo(null);clear();ui.clearNotices();air=p.air=true;trial=practice;
    Object.assign(p,{speed:0,jump:0,jVel:0,pitch:0,deck:false,wading:0});
@@ -179,20 +186,24 @@ export function createAdventure({scene,world,horse,ambient,p,state:s,audio,ui,lo
    if(room){back();return}
    if(!air){
      if(!flight(s)){ui.open('journal');return}
-     if(p.deck){ui.flash('Najpierw zjedź z tęczy','rainbow');return}
      startFlight('sky');return;
    }
    if(dock||landing){dock=landing=null;aim=Math.min(77,p.y+7);return}
    const a=islands.find(a=>near(a,a.r+2));
    if(a&&p.y<a.y){aim=a.y+6;ui.flash('Wznieś się nad wyspę i spróbuj ponownie','compass');return}
    if(a){
+     endRace();
      landing={x:a.x,z:a.z+5,y:a.y,island:a};aim=a.y;
    }else{
      const safe=collider.recover(p);
      if(!safe){ui.flash('Tu jest za ciasno. Poszukaj polany.','compass');return}
+     endRace();
      landing={...safe,y:height(safe.x,safe.z)};aim=landing.y;
    }
-   race=-1;
+ }
+ function endRace(){
+   if(race<0)return;
+   race=-1;ui.flash('Wyścig przerwany. Zacznij go ponownie w dzienniku.','compass',3200);
  }
  function loadEcho(){
   if(echo)return;
@@ -241,7 +252,8 @@ export function createAdventure({scene,world,horse,ambient,p,state:s,audio,ui,lo
    const f=direction(p.yaw),power=wind>time?27:18;
    p.speed=damp(p.speed,iy*(dock?5:iy<0?8:power),iy?3.7:7,dt);
    const x=p.x+f.x*p.speed*dt,z=p.z+f.z*p.speed*dt;
-   const blocked=!dock&&islands.some(a=>distance(x,z,a)<a.r+1&&distance(x,z,a)<dist(a)&&p.y<a.y+3.8);
+   const wall=!dock&&tall.some(a=>p.y<a.top+.5&&distance(x,z,a)<a.r&&distance(x,z,a)<dist(a));
+   const blocked=wall||!dock&&islands.some(a=>distance(x,z,a)<a.r+1&&distance(x,z,a)<dist(a)&&p.y<a.y+3.8);
    if(!blocked&&inside(x,z)&&(!dock||distance(x,z,dock)<dock.r-3)&&!islands.some(a=>distance(x,z,a)<2.4&&dist(a)>distance(x,z,a)&&p.y<a.y+5)){
     p.x=x;p.z=z;
    }
@@ -251,6 +263,8 @@ export function createAdventure({scene,world,horse,ambient,p,state:s,audio,ui,lo
     aim=clamp(aim+(Number(up)-Number(down))*dt*16,18,79);
     let floor=height(p.x,p.z)+10;
     for(const a of islands)if(near(a,a.r+13))floor=Math.max(floor,a.y+6-Math.max(0,dist(a)-a.r-2)*1.6);
+    // Rise over towers and cliffs well before reaching them.
+    for(const a of tall)if(near(a,a.r+36))floor=Math.max(floor,a.top+3-Math.max(0,dist(a)-a.r-3)*.8);
     const y=Math.max(aim,floor)+.23*Math.sin(time*3);
     p.y+=clamp((y-p.y)*dt*5,-17*dt,22*dt);
     if(time>=nextTrail&&(wind>time||starCount(s.items)===21)){
@@ -259,6 +273,7 @@ export function createAdventure({scene,world,horse,ambient,p,state:s,audio,ui,lo
     }
    }
   }
+  if(race>=0&&Math.hypot(rings[race].x-p.x,rings[race].z-p.z)>60)endRace();
   if(race>=0){
     const a=rings[race];
     if(Math.hypot(a.x-p.x,a.y-p.y,a.z-p.z)<5.38){
@@ -301,6 +316,7 @@ export function createAdventure({scene,world,horse,ambient,p,state:s,audio,ui,lo
    if(id==='sky'||id==='echo'||id.startsWith('isle')){
     if(room)back();
     if(!air)startFlight('sky');
+    if(!air)return;
     race=-1;
     if(id!=='sky')selected=id==='echo'?2:+id.slice(4);
     if(dock||landing)fly();
@@ -330,13 +346,13 @@ export function createAdventure({scene,world,horse,ambient,p,state:s,audio,ui,lo
     const i=room.objects.findIndex((a,i)=>!done(room.id+i));
     const a=room.objects[i];label=room.name;
     const names={moon:'Lampion',crypt:i===2?'Kalina':'Lustro',library:i===2?'Księga':'Pieczęć',sea:'Perła',ice:'Kwiat'};
-    text=a?bearing({x:a[0],z:a[1]},names[room.id]+(i===2&&['library','crypt'].includes(room.id)?'':' '+(i+1))):'✓ Ukończono · F wraca do doliny';
+    text=a?bearing({x:a[0],z:a[1]},names[room.id]+(i===2&&['library','crypt'].includes(room.id)?'':' '+(i+1))):touch?'✓ Ukończono · wybierz Wróć':'✓ Ukończono · F wraca do doliny';
   }else if(air){
     const a=race>=0?rings[race]:islands[selected];
     const title=race>=0?(race+1)+'/6 · '+(time-start).toFixed(1)+' s':a.name;
     label=trial?'Lot próbny':dock?dock.name:'Podniebne Wyspy';
-    text=landing?'Lądowanie…':bearing(a,title)+(dock?' · F start':' · '+Math.round(p.y)+' m ↑');
-    if(race>=0&&Math.abs(a.y-p.y)>4)text+=a.y>p.y?' · ↑ Spacja':' · ↓ Q';
+    text=landing?'Lądowanie…':bearing(a,title)+(dock?(touch?'':' · F start'):' · '+Math.round(p.y)+' m ↑');
+    if(race>=0&&Math.abs(a.y-p.y)>4)text+=a.y>p.y?(touch?' · w górę':' · ↑ Spacja'):touch?' · w dół':' · ↓ Q';
   }else{
     if(time>=hintAt||line!==goal()){
      line=goal();turnAngle=null;hintAt=time+.32;
@@ -353,7 +369,8 @@ export function createAdventure({scene,world,horse,ambient,p,state:s,audio,ui,lo
   if(label&&$('region').textContent!==label)$('region').textContent=label;
   $('flight12').hidden=!(air||room||unlocked);
   $('down12').hidden=!air||!!dock;
-  const keyName=room?'Wróć · F':air&&!dock?(landing?'Anuluj':'Ląduj · F'):'Leć · F';
+  if(touch&&$('down12').textContent!=='W dół')$('down12').textContent='W dół';
+  const keyName=room?keyHint('Wróć','F'):air&&!dock?(landing?'Anuluj':keyHint('Ląduj','F')):keyHint('Leć','F');
   if($('flight12').textContent!==keyName)$('flight12').textContent=keyName;
   const jump=air?'W górę':'Skok';
   if($('jump').children[1].textContent!==jump){

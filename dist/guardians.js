@@ -99,6 +99,12 @@ export function guardians(scene,state){
   return {
     update,
     blocked,
+    sync(){
+      for(const q of all){
+        if(q.done||!(state.quests.includes(q.id)||state.crystals.includes(q.gem.id)))continue;
+        q.done=true;q.bodyMat.color.set(q.gem.color);blocked.delete(q.gem.id);
+      }
+    },
     reset(){
       for(const q of all){
         q.done=false;q.released=-10;q.called=-15;

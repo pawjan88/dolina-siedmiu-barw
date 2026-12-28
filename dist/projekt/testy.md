@@ -17,6 +17,19 @@ npm test
 - W Chromium z Playwright sprawdzono renderowanie pięciu dodatkowych lokacji, lot i lądowanie, scenę z Echo, obręcze i zmianę pory dnia. Do podglądu odległych scen służyły przygotowane stany gry i ręczne kroki symulacji w kopii testowej. Publiczna gra uruchamia się ze standardową pętlą animacji.
 - Komputer testowy renderuje programowo. Wyniki tej serii dotyczą działania gry. Poniższe pomiary wydajności i wcześniejsze widoki dotyczą poprzednich wydań.
 
+## Poprawki po rozgrywkach testowych
+
+`fixes.mjs` pilnuje błędów znalezionych podczas rozgrywek testowych wersji 12.
+
+- Świetliki prowadzą do każdego skarbu i kryształu. Gwiazdka s14 stoi poza zamkniętym kręgiem skał. Zaklinowana Iskra sama wybiera stronę, w którą może się obrócić.
+- Każda skrzynia ma własną ozdobę, także w starszych zapisach.
+- Dwie karty łączą postępy. Karta ze starą wyprawą nie nadpisuje nowej gry.
+- Strzałka na dużej mapie pokazuje kierunek jazdy, a w stajni widać właściwą nazwę okolicy.
+- Pierwsza nuta powtórzona w pieśni smoka zaczyna nową próbę.
+- Lot omija wieże górą, start z tęczy jest blokowany tak samo dla F i dziennika, a wyścig kończy się po odlocie z trasy.
+
+W Chromium obejrzano stajnię, mapę i lot w oknie 1000 × 640 oraz 390 × 780. Renderowanie było programowe, więc próba nie mierzy płynności.
+
 ## Nowe materiały i wydajność
 
 ### Chromium i wybór karty
@@ -113,7 +126,7 @@ Wszystkie trzy scenariusze przeszły pomyślnie. Uruchomiono kod gry i załadowa
 
 ## Stajnia, kolory i kolizje
 
-- `wardrobe.mjs` sprawdza założenie sześciu ozdób, zdjęcie jednej, zdjęcie całości, blokadę niezdobytej nagrody i import starszego zapisu. Porównuje kolory wierzchołków przypisanych do grzywy, ogona i brwi, w tym po użyciu pola własnego koloru. Sprawdza też, czy model mieści się w wolnej części widoku w sześciu symulowanych rozmiarach ekranu od 360 × 640 do 1280 × 800.
+- `wardrobe.mjs` sprawdza założenie dziewięciu ozdób, zdjęcie jednej, zdjęcie całości, blokadę niezdobytej nagrody i import starszego zapisu. Porównuje kolory wierzchołków przypisanych do grzywy, ogona i brwi, w tym po użyciu pola własnego koloru. Sprawdza też, czy model mieści się w wolnej części widoku w sześciu symulowanych rozmiarach ekranu od 360 × 640 do 1280 × 800.
 - `contacts.mjs` sprawdza dojazd do wszystkich 179 pni znajdujących się w granicach gry, z krokiem ruchu do 0,79 m. Dla dziewięciu drzew odtwarza dojazd przodem i tyłem, skok oraz skręt. W czterech punktach labiryntu kontroluje skręty w obie strony. Łącznie sprawdza 1990 pozycji w ruchu i próbkuje wierzchołki animowanego modelu.
 - `maze.mjs` sprawdza dodatkowo rzeczywisty zasięg modelu w locie i po lądowaniu. Po zmianie marginesu prowadzenia przez świetliki `ride.mjs` ukończył całą wyprawę.
 - W osobnym teście WebGL 2 w Node.js sprawdzono ujęcia stajni, labiryntu i lasu w poziomie oraz pionie. Na poziomych ujęciach użyto profilu wysokiej jakości. Na pionowych użyto profilu lekkiego i zmniejszonych tekstur. Nie stwierdzono błędów WebGL. Podgląd Sites nie uzyskał połączenia z przeglądarką. Symulacje nie weryfikują wyglądu natywnego okna wyboru koloru na konkretnym urządzeniu.

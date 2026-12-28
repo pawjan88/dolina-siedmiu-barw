@@ -5,6 +5,7 @@ import { STAR_TOTAL, starCount, ACCESSORIES, CRYSTALS, REGIONS, PATHS, LAKE, BRI
 
 export const $=(id)=>document.getElementById(id);
 const icon=window.icon;
+const touch=matchMedia('(pointer:coarse)').matches;
 const mapColors=['#f5e0a4','#b5d19f','#97c8d1','#cabeda','#dcc398'];
 const regionVoices=['meadow','forest','lake','hills','castle'];
 
@@ -56,23 +57,25 @@ export function makeUI(state, callbacks){
   }
   function makeMap(point){
     const c=document.createElement('canvas');
-    c.width=760;c.height=460;c.className='map-canvas';
+    // A portrait phone gets a taller drawing with larger labels and crystals.
+    const tall=innerWidth<620&&innerHeight>innerWidth,zoom=tall?1.6:1,sz=tall?3.9:2.17;
+    c.width=760;c.height=tall?850:460;c.className='map-canvas';
     c.setAttribute('aria-label','Mapa pięciu krain z położeniem Iskry i odkryciami');
     const g=c.getContext('2d');
-    const X=x=>380+x*3.55,Z=z=>317+z*2.17;
+    const X=x=>380+x*3.55,Z=z=>tall?580+z*sz:317+z*sz;
     const bg=g.createLinearGradient(0,0,0,c.height);bg.addColorStop(0,'#c7dab5');bg.addColorStop(1,'#e1e8c2');
     g.fillStyle=bg;g.fillRect(0,0,c.width,c.height);
     for(let i=0;i<REGIONS.length;i++){
       const r=REGIONS[i];
       g.fillStyle=mapColors[i];g.globalAlpha=.60;
-      g.beginPath();g.ellipse(X(r.x),Z(r.z),[131,117,129,111,118][i],[76,89,82,63,61][i],0,0,Math.PI*2);g.fill();
+      g.beginPath();g.ellipse(X(r.x),Z(r.z),[131,117,129,111,118][i],[76,89,82,63,61][i]*sz/2.17,0,0,Math.PI*2);g.fill();
     }
     g.globalAlpha=1;
     g.strokeStyle='#fcf1d0';g.lineWidth=7;g.lineCap='round';g.lineJoin='round';
     for(const a of PATHS){
       g.beginPath();a.forEach(([x,z],i)=>i?g.lineTo(X(x),Z(z)):g.moveTo(X(x),Z(z)));g.stroke();
     }
-    g.fillStyle='#82b8c6';g.beginPath();g.ellipse(X(LAKE.x),Z(LAKE.z),LAKE.rx*3.55,LAKE.rz*2.17,0,0,Math.PI*2);g.fill();
+    g.fillStyle='#82b8c6';g.beginPath();g.ellipse(X(LAKE.x),Z(LAKE.z),LAKE.rx*3.55,LAKE.rz*sz,0,0,Math.PI*2);g.fill();
     g.strokeStyle='#876748'; g.lineWidth=5;
     for(const b of BRIDGES){
       g.beginPath();g.moveTo(X(b.a[0]), Z(b.a[1]));g.lineTo(X(b.b[0]),Z(b.b[1]));g.stroke();
@@ -85,23 +88,26 @@ export function makeUI(state, callbacks){
     for(const gem of CRYSTALS){
       const x=X(gem.dx?gem.x+gem.dx:gem.x),z=Z(gem.dz?gem.z+gem.dz:gem.z);
       g.fillStyle=state.crystals.includes(gem.id)?gem.color:'#fff8e4';
-      g.strokeStyle='#4b6a57';g.lineWidth=2;g.beginPath();g.moveTo(x,z-9);g.lineTo(x+7,z);g.lineTo(x,z+9);g.lineTo(x-7,z);g.closePath();g.fill();g.stroke();
+      g.strokeStyle='#4b6a57';g.lineWidth=2;g.beginPath();g.moveTo(x,z-9*zoom);g.lineTo(x+7*zoom,z);g.lineTo(x,z+9*zoom);g.lineTo(x-7*zoom,z);g.closePath();g.fill();g.stroke();
     }
-    g.textAlign='center';g.textBaseline='middle';g.font='700 18px "DM Sans", sans-serif';
+    g.textAlign='center';g.textBaseline='middle';g.font='700 '+(tall?29:18)+'px "DM Sans", sans-serif';
     for(const [i,r] of REGIONS.entries()){
-      const x=X(r.x)+[0,26,-32,41,-25][i],z=Z(r.z)+[47,42,3,-33,-57][i];
+      // Long names near the edge stay inside the drawing.
+      const half=r.name.length*(tall?8.4:5.2),x=Math.max(half,Math.min(c.width-half,X(r.x)+[0,26,-32,41,-25][i])),z=Z(r.z)+[47,42,3,-33,-57][i]*(tall?1.25:1);
       g.strokeStyle='#eff1d9';g.lineWidth=4;g.strokeText(r.name,x,z);
       g.fillStyle='#294a3a';g.fillText(r.name,x,z);
     }
     const px=Math.max(15,Math.min(c.width-15,X(point.x))),pz=Math.max(15,Math.min(c.height-15,Z(point.z)));
     g.beginPath();g.arc(px,pz,10,0,Math.PI*2);g.fillStyle='#934775';g.fill();g.strokeStyle='#fff9ee';g.lineWidth=3;g.stroke();
-    g.beginPath();g.moveTo(px-Math.sin(point.yaw)*12,pz-Math.cos(point.yaw)*12);
-    g.lineTo(px-Math.sin(point.yaw+.54)*22,pz-Math.cos(point.yaw+.54)*22);
-    g.lineTo(px-Math.sin(point.yaw-.54)*22,pz-Math.cos(point.yaw-.54)*22);
+    g.beginPath();g.moveTo(px-Math.sin(point.yaw)*26,pz-Math.cos(point.yaw)*26);
+    g.lineTo(px-Math.sin(point.yaw+.7)*13,pz-Math.cos(point.yaw+.7)*13);
+    g.lineTo(px-Math.sin(point.yaw-.7)*13,pz-Math.cos(point.yaw-.7)*13);
     g.closePath();g.fill();
     c.addEventListener('click',e=>{
-      const r=c.getBoundingClientRect(),x=(e.clientX-r.left)*760/r.width,z=(e.clientY-r.top)*460/r.height;
-      const hit=CRYSTALS.find(gem=>!state.crystals.includes(gem.id)&&Math.hypot(X(gem.x)-x,Z(gem.z)-z)<24);
+      const r=c.getBoundingClientRect(),x=(e.clientX-r.left)*760/r.width,z=(e.clientY-r.top)*c.height/r.height;
+      // Keep a finger-sized target even when the canvas is scaled down.
+      const reach=Math.max(24,24*760/r.width),gap=gem=>Math.hypot(X(gem.x)-x,Z(gem.z)-z);
+      const hit=CRYSTALS.filter(gem=>!state.crystals.includes(gem.id)&&gap(gem)<reach).sort((a,b)=>gap(a)-gap(b))[0];
       if(hit){close();callbacks.guideTo(hit.id);}
     });
     return c;
@@ -150,16 +156,18 @@ export function makeUI(state, callbacks){
       content.innerHTML=callbacks.menu(which);
     }else if(which==='new-game'){
       content.innerHTML=title('Zacząć od nowa?')+
-        '<p id="restart-warning">Nowa gra zastąpi obecny zapis. Stracisz zebrane skarby i ozdoby. Wszystkie zadania zaczniesz od początku.</p>'+
+        '<p id="restart-warning">Nowa gra zastąpi obecny zapis. Stracisz zebrane skarby, ozdoby i rekord wyścigu. Wszystkie zadania zaczniesz od początku.</p>'+
         '<div class="restart-actions"><button class="primary" data-do="cancel">Anuluj</button>'+
         '<button class="primary confirm" data-do="new-game">'+icon('restart')+' Zacznij od nowa</button></div>';
       panel.setAttribute('aria-describedby','restart-warning');
       cover.inert=true;
     } else if(which==='help'){
       content.innerHTML=title('Jak grać?')+
-        row('compass','<strong>J otwiera dziennik.</strong> Wybierz zadanie lub lot próbny. W nowych krainach F pozwala wrócić.')+
-        row('rainbow','<strong>F rozkłada skrzydła.</strong> W locie spacja wznosi, Q obniża lot, a F rozpoczyna lądowanie. Zdobądź 21 gwiazdek lub przejedź przez tęczę.')+
-        row('move','<strong>Jedź, dokąd chcesz.</strong> Strzałki ↑ ← ↓ →, WASD lub joystick.')+
+        row('compass',touch?'<strong>Dziennik prowadzi przez przygodę.</strong> Wybierz zadanie lub lot próbny. W nowych krainach przycisk Wróć prowadzi do doliny.':
+          '<strong>J otwiera dziennik.</strong> Wybierz zadanie lub lot próbny. W nowych krainach F pozwala wrócić.')+
+        row('rainbow',(touch?'<strong>Leć rozkłada skrzydła.</strong> W locie używaj przycisków W górę, W dół i Ląduj.':
+          '<strong>F rozkłada skrzydła.</strong> W locie spacja wznosi, Q obniża lot, a F rozpoczyna lądowanie.')+' Zdobądź 21 gwiazdek lub przejedź przez tęczę.')+
+        row('move','<strong>Jedź, dokąd chcesz.</strong> Strzałki ↑ ← ↓ →, WASD lub joystick.'+(touch?'':' Przytrzymaj Shift, aby od razu galopować.'))+
         row('jump','<strong>Przeskakuj przeszkody.</strong> Dotknij przycisku skoku lub naciśnij spację.')+
         row('rainbow','<strong>Przywracaj kolory.</strong> Dotknij tęczy, naciśnij E lub użyj lewego przycisku myszy.')+
         row('crystal','<strong>Odnajdź siedem kryształów.</strong> Odczaruj duszka tęczą, a potem podjedź do kryształu.')+

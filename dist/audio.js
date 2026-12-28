@@ -149,7 +149,10 @@ export function createAudio(state){
       [1,1.5,2].forEach((ratio,i)=>tone(gem.note*ratio,i*(.08+gem.region*.02),1.1,.13));
     });
   }
-  return {start,toggle,tone,speak,step,jump,crystal,quiet,focus,nearby,
+  return {start,toggle,
+    // The game clock restarts with every new adventure.
+    restart(){nextScan=0;lastCall=-10;lastCue='';},
+    tone,speak,step,jump,crystal,quiet,focus,nearby,
     rainbow(){[523,659,784,1046].forEach((n,i)=>tone(n,i*.052,.38,.042,'sine'));},
     collect(){[784,988,1175].forEach((n,i)=>tone(n,i*.065,.42,.089,'sine'));},
     melody(delay=0){notes.forEach((n,i)=>tone(n*2,delay+i*.19,.65,.107,'sine'));},

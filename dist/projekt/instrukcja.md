@@ -62,6 +62,7 @@ Z doliny wrócisz do tego menu przez pauzę i przycisk „Ekran startowy”.
 | Funkcja | Komputer | Tablet |
 | --- | --- | --- |
 | Jazda i skręt | WASD lub strzałki | Joystick |
+| Galop od razu | Shift z kierunkiem jazdy | – |
 | Skok | Spacja | Przycisk ze skokiem |
 | Tęcza | E lub lewy przycisk myszy na widoku gry | Przycisk z tęczą |
 | Pauza i ustawienia jakości | Esc lub ikona pauzy | Ikona pauzy |
@@ -80,7 +81,7 @@ Naciśnij spację, aby skoczyć z miejsca albo podczas jazdy. Jeden nacisk to je
 
 Wybierz ikonę domku. W stajni zobaczysz Iskrę z boku. W rzędach „Grzywa” i „Ogon” możesz wybrać dwa różne kolory. Pierwsze kółko przywraca naturalny odcień, a tęczowe kółko z plusem pozwala dobrać własny kolor.
 
-Dotknij każdej ozdoby, którą chcesz założyć. Możesz połączyć wszystkie sześć. Ponowne dotknięcie zdejmuje tylko tę ozdobę. „Zdejmij wszystkie” zachowuje kolory. Przy zablokowanych dodatkach znajdziesz wskazówki. Pomoc smokowi lub zebranie trzech pereł odblokowuje liliowe pasemka, które można nałożyć na dowolną grzywę.
+Dotknij każdej ozdoby, którą chcesz założyć. Możesz połączyć wszystkie dziewięć. Trzy z nich czekają w skrzyniach: naszyjnik z dzwonków, tęczowy pióropusz i sakwy odkrywcy. Ponowne dotknięcie zdejmuje tylko tę ozdobę. „Zdejmij wszystkie” zachowuje kolory. Przy zablokowanych dodatkach znajdziesz wskazówki. Pomoc smokowi lub zebranie trzech pereł odblokowuje liliowe pasemka, które można nałożyć na dowolną grzywę.
 
 Gra od razu zapisuje zmiany. Przy pierwszym wczytaniu dawnego zapisu zachowuje założoną ozdobę. Jeśli poprzednio wybrano liliową grzywę, grzywa i ogon zachowają ten odcień. Możesz je teraz zmieniać niezależnie.
 
@@ -92,7 +93,7 @@ Gra od razu zapisuje zmiany. Przy pierwszym wczytaniu dawnego zapisu zachowuje z
 4. Każdego kryształu pilnuje skrzydlaty duszek. Przeczytaj podpowiedź na ekranie. Jednemu wystarczy pojedynczy czar, do drugiego trzeba się zbliżyć. Duszek echa wymaga dwóch osobnych czarów, a duszek wiatru reaguje na tęczę podczas skoku. Duszek odzyska kolor, a bańka zniknie. Podjedź do kryształu. Możesz też najpierw podjechać do bańki i dopiero wtedy dotknąć tęczy.
 5. Po zebraniu siedmiu kryształów otwórz mapę lub listę i wybierz „Wjedź na wielką tęczę”. Iskra stanie przy wjeździe. Przytrzymaj ↑ lub W aż do zjazdu na ziemię. Iskra sama podąży za łukiem. Od strony wodospadu ustaw się przodem do tęczy i tak samo wróć przez bramę zamku.
 
-Gra zapisuje nagrody, ozdoby i ostatnie bezpieczne miejsce w pamięci lokalnej przeglądarki. Używaj tego samego adresu, urządzenia i profilu. Jeśli w zapisanym miejscu Iskra nachodzi na drzewo, żywopłot lub ścianę, gra poszuka w pobliżu wolnego miejsca. Przy wczytywaniu zapisu sprzed wprowadzenia obecnego terenu wróci na łąkę. W obu przypadkach zachowa nagrody.
+Gra zapisuje nagrody, ozdoby i ostatnie bezpieczne miejsce w pamięci lokalnej przeglądarki. Jeśli gra jest otwarta w dwóch kartach, odkrycia z obu trafiają do wspólnego zapisu. Używaj tego samego adresu, urządzenia i profilu. Jeśli w zapisanym miejscu Iskra nachodzi na drzewo, żywopłot lub ścianę, gra poszuka w pobliżu wolnego miejsca. Przy wczytywaniu zapisu sprzed wprowadzenia obecnego terenu wróci na łąkę. W obu przypadkach zachowa nagrody.
 
 Gra pamięta odczarowane duszki, nawet jeśli odjedziesz przed zebraniem kryształu. Wcześniej zebrane kryształy nie wymagają ponownego odblokowania.
 

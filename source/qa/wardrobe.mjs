@@ -96,7 +96,7 @@ const ids=qa.state.owned.filter(a=>a!=='none');
 for(const id of ids)piece(id).click();
 assert.deepEqual(qa.state.wear,ids);
 assert.ok(qa.decorations.children.every(o=>o.visible));
-assert.equal(doc.querySelectorAll('.piece.selected').length,6);
+assert.equal(doc.querySelectorAll('.piece.selected').length,9);
 assert.deepEqual(shade('Tail'),blue);
 assert.notDeepEqual(shade('Mane'),honey);
 piece('crown').click();
@@ -110,7 +110,7 @@ const old=readSave({getItem:()=>JSON.stringify({wear:'bow',owned:['bow'],items:[
 assert.deepEqual(old.wear,['bow']);assert.deepEqual(old.items,['first-star']);
 const bad=readSave({getItem:()=>JSON.stringify({wear:['bow','bow','none','trail'],owned:['bow'],tailColor:'red;',maneColor:'bad'})});
 assert.deepEqual(bad.wear,['bow']);assert.equal(bad.tailColor,'natural');assert.equal(bad.maneColor,'natural');
-console.log('OK layer six accessories, remove one, preserve colours and import old saves');
+console.log('OK layer nine accessories, remove one, preserve colours and import old saves');
 el('close').click();
 for(const [w,h] of [[1280,800],[900,540],[667,375],[390,844],[360,640],[768,1024]]){
   const vertical=w/h<=1.1;

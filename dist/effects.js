@@ -72,6 +72,9 @@ export function collectables(scene, state){
   };
   ITEMS.forEach(a=>make(a,false));CRYSTALS.forEach(a=>make(a,true));
   return {entries,
+    sync(){
+      for(const a of entries)if(!a.got&&(a.gem?state.crystals:state.items).includes(a.id)){a.got=true;a.g.visible=false;}
+    },
     reset(){
       for(const a of entries){a.got=false;a.locked=false;a.g.visible=false;}
     },

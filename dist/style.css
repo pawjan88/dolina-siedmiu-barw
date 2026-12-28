@@ -300,3 +300,6 @@ button.gem-row:enabled:hover{background:#dce9c6}
  .region-pill{max-width:26vw!important}
  .collection .slot{width:13px}
 }
+
+/* The stable view frames Lila and Iskra, so the riding controls step aside. */
+#app:has(.overlay.stable-view:not([hidden])) #hud{visibility:hidden}
