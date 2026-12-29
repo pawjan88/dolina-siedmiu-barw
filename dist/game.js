@@ -741,7 +741,7 @@ function collect(a){
   effects.burst(a.x,y,a.z,a.gem?42:25,a.gem?[a.color,'#fff5b4']:undefined,2.7);
   if(a.gem){
     state.crystals.push(a.id);
-    audio.crystal(a);
+    audio.crystal(a,state.crystals.length===7);
     if(state.crystals.length<7)audio.speak('crystal',false,780);
     ui.flash(a.symbol+' '+a.name+' · '+state.crystals.length+' / 7','crystal',2950);
     if(state.crystals.length===7){

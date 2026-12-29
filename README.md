@@ -49,7 +49,7 @@ Skrypt wymaga nowego lub pustego katalogu docelowego. Kopiuje pliki gry i dodaje
 
 Lila ma tęczowy warkocz przepleciony złotymi kwiatami i skrzydła, które poruszają się w rytm jazdy. Kolory wybierane w stajni dotyczą Iskry.
 
-W Szepczącym Lesie słychać ptaki i wiatr w gałęziach. Zbliż się do kryształu, aby usłyszeć początek melodii. Odczaruj duszka i podjedź bliżej, a usłyszysz cały motyw. Rytm kopyt zależy od prędkości, a ich brzmienie od podłoża. Iskra rży, gdy odrywa się od ziemi. Głośnik na ekranie startowym i przełącznik w menu pauzy włączają lub wyciszają dźwięk.
+W Szepczącym Lesie słychać wiatr, odległą sowę i niski, tajemniczy akord. Co jakiś czas odzywają się szepty, szklane dzwonki albo zagubiony flet. Zbliż się do kryształu, aby usłyszeć początek melodii. Odczaruj duszka i podjedź bliżej, a usłyszysz całą, siedmiosekundową melodię. Cichnie ona, gdy mówi Lila. Rytm kopyt zależy od prędkości, a ich brzmienie od podłoża. Iskra rży, gdy odrywa się od ziemi. Głośnik na ekranie startowym i przełącznik w menu pauzy włączają lub wyciszają dźwięk.
 
 ## Nowa gra i powrót do zapisu
 
@@ -147,7 +147,7 @@ node source/make_wings.cjs
 Skrypt dźwiękowy wymaga NumPy, SciPy i FFmpeg. Pobierz dwa nagrania wskazane w `licenses/ZASOBY.md` i podaj ścieżki w kolejności widocznej w poleceniu.
 
 ```sh
-python3 source/make_sounds.py Bourne_Woods_2020-05-07_0750.mp3 Wiehern.ogg
+python3 source/make_sounds.py Wiehern.ogg
 ```
 
 Dodatkowe 23 kwestie w wersji 12 można odtworzyć poleceniem `python3 source/voices12.py pl_PL-gosia-medium.onnx`. Potrzebne są moduł `piper_tts`, FFmpeg i pliki modelu Gosia.

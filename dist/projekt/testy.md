@@ -27,6 +27,7 @@ npm test
 - Strzałka na dużej mapie pokazuje kierunek jazdy, a w stajni widać właściwą nazwę okolicy.
 - Duża mapa pokazuje tylko odkryte zadania i bramy, filtruje znaki, a dotknięcie znaku wyznacza drogę, także do stajni.
 - Las, łąka, wzgórza i zamek mają własne podłoże, a jego wagi mieszczą się w zakresie na całym terenie. W Chromium z programowym rysowaniem klatka w trybie „Lekka” trwała około 157 ms zamiast 144 ms. Nie mierzono tego na karcie graficznej.
+- Melodie kryształów trwają 7,4 s, tło lasu powtarza się co 30 s wewnątrz pliku, a szepty i dzwonki odzywają się rzadko. Brzmienie sprawdzono pomiarami i testami, bez odsłuchu.
 - Pierwsza nuta powtórzona w pieśni smoka zaczyna nową próbę.
 - Lot omija wieże górą, start z tęczy jest blokowany tak samo dla F i dziennika, a wyścig kończy się po odlocie z trasy.
 
