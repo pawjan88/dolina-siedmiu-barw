@@ -12,7 +12,7 @@ import * as T from 'three';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { STAR_TOTAL, starCount, START, STABLE, inside, CRYSTALS, QUESTS, ACCESSORIES, RAINBOW_START, RAINBOW_END, rainbowRoute, rainbowPoint,
-  height, distance, ground, regionAt, readSave, writeSave, defaultSave, hairColour, steer, direction, targetFor, smooth, pointLine } from './valley.js';
+  height, distance, ground, regionAt, readSave, writeSave, defaultSave, hairColour, mergeSave, steer, direction, targetFor, smooth, pointLine } from './valley.js';
 import { makeWorld } from './world.js';
 import { makeUI, $ } from './interface.js';
 import { createAudio } from './audio.js';
@@ -20,7 +20,22 @@ import { collectables, makeEffects } from './effects.js';
 
 const storage={getItem:key=>window.localStorage.getItem(key),setItem:(key,value)=>window.localStorage.setItem(key,value)};
 const state=readSave(storage);
-const save=()=>writeSave(storage,state);
+let staleTab=false;
+function save(){
+  const result=mergeSave(state,readSave(storage));
+  if(result==='stale'){
+    if(!staleTab){staleTab=true;ui.flash('W innej karcie rozpoczęto nową grę. Odśwież stronę.','help',7000);}
+    return;
+  }
+  staleTab=false;
+  if(result)adoptProgress();
+  writeSave(storage,state);
+}
+function adoptProgress(){
+  if(!ready)return;
+  for(const q of targets)q.done=state.quests.includes(q.id);
+  guards.sync();loot.sync();updateWorldState();ui.sync();
+}
 const audio=createAudio(state);
 const coarse=matchMedia('(pointer:coarse)').matches;
 const quality={current:'auto',software:false,hardware:false};
@@ -85,6 +100,7 @@ function guideTo(id){
 }
 function tickTrail(){
   if(!guideTarget||p.deck||adv?.special){trailLight.count=0;return;}
+  if(guideTarget.id==='stable'&&distance(p.x,p.z,guideTarget)<5){guideTo(null);return;}
   if(elapsed-lastGuide>.21){
     guideLine=guide.route(p,38);lastGuide=elapsed;
   }
@@ -245,6 +261,30 @@ function makeDecorations(){
     const a=addMesh(stars,starGeo,gold,s*(.582-.011*(i-2)**2),2.055,.065+i*.105);
     a.rotation.y=s*Math.PI/2;a.rotation.x=-.24;
   }
+  const bells=new T.Group();bells.name='bells';decorations.add(bells);
+  bells.position.set(0,2.02,-.98);bells.rotation.x=.62;
+  addMesh(bells,new T.TorusGeometry(.46,.035,7,36),rose,0,0,0,.86,1.16,1);
+  for(let i=-3;i<=3;i++){
+    const a=-Math.PI/2+i*.42,x=Math.cos(a)*.40,y=Math.sin(a)*.54;
+    addMesh(bells,sphere,gold,x,y-.05,-.03,.074,.08,.074);
+    addMesh(bells,sphere,knot,x,y-.13,-.03,.026,.026,.026);
+  }
+  const plume=new T.Group();plume.name='plume';decorations.add(plume);
+  plume.position.set(0,3.03,-1.32);
+  ['#ff6b73','#ff9b52','#ffdd65','#7ce09f','#61dbff','#9389ff','#eb92ed'].forEach((c,i)=>{
+    const a=(i-3)*.24;
+    const o=addMesh(plume,sphere,m(c),Math.sin(a)*.34,.30*Math.cos(a),.10,.058,.30,.045);
+    o.rotation.z=-a;o.rotation.x=.25;
+  });
+  addMesh(plume,sphere,gold,0,0,.03,.085,.075,.075);
+  const bags=new T.Group();bags.name='bags';decorations.add(bags);
+  const leather=m('#8c5433'),flap=m('#b5774a');
+  for(const s of [-1,1]){
+    addMesh(bags,new T.BoxGeometry(.21,.40,.46),leather,s*.69,1.52,.80);
+    addMesh(bags,new T.BoxGeometry(.235,.17,.49),flap,s*.69,1.67,.80);
+    addMesh(bags,sphere,gold,s*.815,1.59,.80,.03,.045,.045);
+    const strap=addMesh(bags,new T.BoxGeometry(.035,.55,.09),flap,s*.57,1.95,.80);strap.rotation.z=s*.42;
+  }
   // Each ornament can remain independent without a draw call per petal.
   for(const piece of decorations.children){
     const layers=piece.children.map(o=>{
@@ -255,7 +295,7 @@ function makeDecorations(){
       for(let i=0;i<data.length;i+=3)o.material.color.toArray(data,i);
       g.setAttribute('color',new T.BufferAttribute(data,3));return g;
     });
-    const gloss=['crown','saddle'].includes(piece.name);
+    const gloss=['crown','saddle','bells'].includes(piece.name);
     const m=new T.MeshStandardMaterial({side:T.DoubleSide,vertexColors:true,metalness:gloss?.37:.04,roughness:gloss?.26:.56});
     const mesh=new T.Mesh(mergeGeometries(layers),m);
     mesh.castShadow=mesh.receiveShadow=true;
@@ -416,6 +456,8 @@ window.addEventListener('blur',()=>{audio.focus(false);resetInput();save();});
 window.addEventListener('focus',()=>audio.focus(!document.hidden));
 document.addEventListener('visibilitychange',()=>{audio.focus(!document.hidden);if(document.hidden){resetInput();save();}});
 window.addEventListener('pagehide',save);
+// Pick up progress made in another tab as soon as it is saved there.
+window.addEventListener('storage',e=>{if(e.key==='dolina-v1'&&ready&&mergeSave(state,readSave(storage))==='merged')adoptProgress();});
 function queueJump(){controls.jumpUntil=elapsed+.37;$('jump').classList.add('is-held');}
 function queueRainbow(){
   controls.cast=true;
@@ -435,7 +477,8 @@ function start(){
 function newGame(){
   if(!ready||playing||ui.dialog)return;
   // Keep the shared object used by audio, the map and the HUD. Only settings carry over.
-  Object.assign(state,defaultSave(state));adv.reset();
+  const run=Math.max(Date.now(),state.run+1,readSave(storage).run+1);
+  Object.assign(state,defaultSave(state),{run});adv.reset();audio.restart();
   elapsed=saveAt=nextFoot=nextEffect=lastPaint=lastChirp=lastPrompt=0;
   fadeSafe=sunAt=nextResolution=slowTime=0;
   flowerTime=-100;rayMarkUntil=0;guideTo(null);guideLine=[];
@@ -454,7 +497,7 @@ function newGame(){
 }
 function home(){
   if(!playing)return;
-  teleport(STABLE);
+  teleport(STABLE);ui.region(regionAt(p.x,p.z));
   ui.flash('Stajnia Iskry','home');
   ui.open('stable');
   audio.speak('home',true);
@@ -489,6 +532,34 @@ function passLow(x,z,fromX,fromZ){
   }
   return true;
 }
+// Rehearse a pivot on a copy of the pose. A wedged rider may be able to turn
+// only one way, so compare how far each turn and the ride after it get.
+function wayOut(side,way){
+  const t={x:p.x,z:p.z,yaw:p.yaw,pitch:p.pitch,deck:p.deck};
+  const free=(x,z,x0,z0)=>passLow(x,z,x0,z0);
+  for(let i=0;i<14;i++)collider.move(t,t.yaw+side*.13,t.pitch,way*.06,free);
+  const {x,z}=t;
+  for(let i=0;i<10;i++)collider.move(t,t.yaw,t.pitch,way*.3,free);
+  return Math.abs(t.yaw-p.yaw)+Math.hypot(t.x-x,t.z-z);
+}
+// If pivoting did not help twice in one place, step to the nearest spot with
+// room to turn. Never do this in the garden, where it could skip a hedge.
+const jam={x:0,z:0,count:0};
+function freeJam(){
+  if(gardenDistance(p.x,p.z)<3)return false;
+  for(let r=.5;r<=8;r+=.5)for(let i=0;i<16;i++){
+    const x=p.x+r*Math.sin(i*Math.PI/8),z=p.z+r*Math.cos(i*Math.PI/8);
+    if(ground(x,z).y<.13||collider.low.some(o=>distance(x,z,o)<o.r+.6))continue;
+    let open=true;
+    for(let a=0;a<8&&open;a++)open=!!collider.solve(x,z,a*Math.PI/4,0,false);
+    if(!open)continue;
+    effects.burst(p.x,p.y+.4,p.z,18,['#bdf1e6','#e9ffda'],1.15);
+    Object.assign(p,{x,z,pitch:0,speed:0,avoid:0});
+    ui.flash('Iskra znalazła przejście','home',1650);
+    return true;
+  }
+  return false;
+}
 function movement(dt){
   const k=controls.keys;
   const forward=(driving('ArrowUp')||driving('KeyW')?1:0)-(driving('ArrowDown')||driving('KeyS')?1:0);
@@ -496,7 +567,7 @@ function movement(dt){
   const ix=Math.abs(controls.joyX)>.10?-controls.joyX:turn;
   const iy=Math.abs(controls.joyY)>.11?-controls.joyY:forward;
   const garden=gardenDistance(p.x,p.z)<2.1;
-  if(Math.abs(ix)>.1||iy<.1)p.avoid=0;
+  if(Math.abs(ix)>.1||Math.abs(iy)<.1)p.avoid=0;
   let yaw=steer(p.yaw,ix||(p.avoid?Math.sign(p.avoid):0),dt);
   p.avoid=Math.sign(p.avoid)*Math.max(0,Math.abs(p.avoid)-dt);
   const ramp=p.deck?rainbowRoute(p.x,p.z):null;
@@ -548,13 +619,17 @@ function movement(dt){
   const stopped=moved<.10*Math.abs(p.speed*dt);
   if(stopped){
     p.speed*=Math.exp(-dt*20);
-    if(iy>.1&&Math.abs(ix)<.1&&!p.avoid)p.blocked+=dt;
+    if(Math.abs(iy)>.1&&Math.abs(ix)<.1&&!p.avoid)p.blocked+=dt;
   }else p.blocked=0;
   if(p.blocked>1.35){
     // Pivot out of a dead end gradually, checking the whole turn.
-    const left=direction(p.yaw+Math.PI/2);
-    p.avoid=collider.solve(p.x+left.x,p.z+left.z,p.yaw+Math.PI/2,p.pitch,p.deck)?1.05:-1.05;
+    if(p.deck){
+      const left=direction(p.yaw+Math.PI/2);
+      p.avoid=collider.solve(p.x+left.x,p.z+left.z,p.yaw+Math.PI/2,p.pitch,true)?1.05:-1.05;
+    }else p.avoid=wayOut(1,Math.sign(iy))>=wayOut(-1,Math.sign(iy))?1.05:-1.05;
     p.blocked=0;
+    jam.count=distance(p.x,p.z,jam)<.5?jam.count+1:1;jam.x=p.x;jam.z=p.z;
+    if(jam.count>1&&!p.deck&&freeJam())jam.count=0;
   }
   if(ramp){
     const route=rainbowRoute(p.x,p.z);
@@ -694,7 +769,7 @@ function collect(a){
       if(state.items.filter(id=>id.startsWith('shoe')).length>=3)unlock('trail');
     } else {
       ui.flash('Skrzynia ze skarbem!','chest');
-      unlock('saddle');
+      unlock(a.reward);
     }
   }
   updateWorldState();save();ui.sync();

@@ -1,6 +1,7 @@
 import {chapters,regional,prizes,flight,has,islands} from './story.js';
 import {starCount} from './valley.js';
 
+const touch=matchMedia('(pointer:coarse)').matches;
 const action=(id,label,style='')=>'<button class="'+style+'" data-travel="'+id+'">'+label+'</button>';
 export function book(s,adv){
  const stars=starCount(s.items),list=chapters(s);
@@ -11,8 +12,8 @@ export function book(s,adv){
  if(adv.room)html+='<p>'+adv.room.name+' · '+adv.room.hint+'. Podjedź do światła i użyj tęczy.</p>';
  html+='<p>Echo, siostra Iskry, zamilkła. Posłuchaj jej pieśni zapisanej w kwiatach, lodzie i perłach.</p>';
  html+='<div class="sky12"><strong>Podniebne Wyspy</strong><p>'+
- (open?'Rozłóż skrzydła klawiszem F.':'Przejedź przez tęczę po zdobyciu siedmiu kryształów lub zbierz 21 gwiazdek. Możesz już teraz spróbować lotu ćwiczebnego.')+
- ' W locie przytrzymaj spację, aby się wznieść, lub Q, aby opadać. F pozwala wylądować. Nad wyspą lekko zwolnij i użyj tęczy przy dzwonie.</p>'+
+ (open?touch?'Rozłóż skrzydła przyciskiem Leć.':'Rozłóż skrzydła klawiszem F.':'Przejedź przez tęczę po zdobyciu siedmiu kryształów lub zbierz 21 gwiazdek. Możesz już teraz spróbować lotu ćwiczebnego.')+
+ (touch?' W locie przytrzymaj W górę lub W dół. Ląduj pozwala osiąść na ziemi.':' W locie przytrzymaj spację, aby się wznieść, lub Q, aby opadać. F pozwala wylądować.')+' Nad wyspą lekko zwolnij i użyj tęczy przy dzwonie.</p>'+
  (open?action('sky','Leć na wyspy','accent12')+action('race','Wyścig · '+(s.bestFlight?s.bestFlight.toFixed(2)+' s':'6 obręczy')):action('practice','Wypróbuj lot','accent12'))+'</div>';
  if(open)html+='<div class="isle12">'+islands.map((a,i)=>action('isle'+i,(has(s,'bell'+i)?'✓ ':'')+a.name)).join('')+'</div>';
  html+='<h3>Rozdziały · '+list.filter(c=>c.target==='').length+' / 7</h3>';
