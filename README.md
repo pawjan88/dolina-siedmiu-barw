@@ -130,7 +130,7 @@ W pauzie wybierz „Zmierz płynność · 20 s”. Jedź przez interesujący Ci�
 - `dist/adventure.js` steruje lotem, zagadkami i finałem. `dist/story.js` opisuje rozdziały i nagrody, a `dist/journal.js` tworzy dziennik.
 - `dist/art.js`, `dist/realms.js` i `dist/wonders.js` budują skrzydła, wyspy, dodatkowe krainy i pogodę w Three.js.
 - `dist/effects.js`, `dist/audio.js` i `dist/interface.js` odpowiadają za efekty, dźwięk i interfejs.
-- `source/make_models.py` generuje modele GLB i animacje szkieletowe w Blenderze. `source/make_materials.py` tworzy mapy sierści i tkaniny przy użyciu NumPy i Pillow. `source/make_ground.py` rysuje wzory podłoża krain (igliwie, koniczynę ze stokrotkami i żwir), a `dist/ground.js` je koloruje. `source/make_audio.py` przygotowuje polskie nagrania przy użyciu Piper i FFmpeg.
+- `source/make_models.py` generuje modele GLB i animacje szkieletowe w Blenderze. `source/make_materials.py` tworzy mapy sierści i tkaniny przy użyciu NumPy i Pillow. `source/make_ground.py` rysuje wzory podłoża krain (igliwie, koniczynę ze stokrotkami i żwir), a `dist/ground.js` je koloruje. `source/cut_voices.py` przygotowuje polskie nagrania przy użyciu NumPy i FFmpeg.
 - `licenses/` zawiera informacje o źródłach i licencjach. Wyniki testów znajdziesz w `TESTY.md`.
 
 ## Model wróżki i dźwięki
@@ -144,13 +144,13 @@ blender -b --factory-startup --python-exit-code 1 -P source/make_models.py -- --
 node source/make_wings.cjs
 ```
 
-Skrypt dźwiękowy wymaga NumPy, SciPy i FFmpeg. Pobierz dwa nagrania wskazane w `licenses/ZASOBY.md` i podaj ścieżki w kolejności widocznej w poleceniu.
+Skrypt dźwiękowy wymaga NumPy, SciPy i FFmpeg. Pobierz nagranie rżenia wskazane w `licenses/ZASOBY.md` i podaj jego ścieżkę. Bez niej skrypt odtworzy tylko las i kryształy.
 
 ```sh
 python3 source/make_sounds.py Wiehern.ogg
 ```
 
-Dodatkowe 23 kwestie w wersji 12 można odtworzyć poleceniem `python3 source/voices12.py pl_PL-gosia-medium.onnx`. Potrzebne są moduł `piper_tts`, FFmpeg i pliki modelu Gosia.
+Wszystkie 43 kwestie Lili nagrano głosem „Hanna” z ElevenLabs. Surowe nagrania są w `source/takes`, a polecenie `python3 source/cut_voices.py` tnie je na pliki gry. Skrypty `source/make_audio.py` i `source/voices12.py` tworzą wcześniejszy głos Piper i nadpisują obecne nagrania.
 
 ## Edycja świata w Blenderze
 
