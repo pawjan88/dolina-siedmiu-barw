@@ -11,4 +11,5 @@
 - Rżenie Iskry w pliku `neigh.mp3` pochodzi z [Wiehern.ogg](https://commons.wikimedia.org/wiki/File:Wiehern.ogg) użytkownika Hü. Domena publiczna. Nagranie skrócono, przefiltrowano i zmieniono głośność.
 - Cztery uderzenia kopyt, siedem melodii i przestrzenny szum powstały na potrzeby gry w skrypcie `source/make_sounds.py`. Paletę włosów wyliczono z kolorów ilustracji w narzędziu multimedialnym Higgsfield.
 - Materiały oznaczone prefiksem `m-` w katalogu `dist/assets` powstały w Meshy 3D na podstawie opisów przygotowanych do tej gry. Użyto generatora obrazu Nano Banana 2 Lite. Gra używa lokalnych plików WebP, które przygotowano narzędziem ImageMagick. Zobacz [Meshy](https://www.meshy.ai/) i [warunki usługi](https://www.meshy.ai/terms).
+- Wzory podłoża krain w pliku `ground-patterns.webp` powstały dla tej gry w skrypcie `source/make_ground.py`.
 - Prototyp postaci przygotowany w Meshy 7 posłużył jako odniesienie kolorystyczne. Gra korzysta z oryginalnych animowanych modeli trolla, chochlika i smoka z Blendera, z nowymi materiałami nałożonymi w Three.js.

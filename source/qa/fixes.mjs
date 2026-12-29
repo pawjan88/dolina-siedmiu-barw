@@ -74,6 +74,18 @@ el('close').click();
 el('home-button').click();assert.equal(el('region').textContent,'Zamek Siedmiu Barw');el('close').click();
 console.log('OK map arrow and region name in the stable');
 
+const {landAt}=await import('../../dist/ground.js');
+const {REGIONS}=await import('../../dist/valley.js');
+for(const [region,layer] of [[1,0],[0,1],[3,2],[4,3]]){
+  const k=landAt(REGIONS[region].x,REGIONS[region].z);
+  assert.equal(k.indexOf(Math.max(...k)),layer,REGIONS[region].name+' has its own ground');
+}
+for(let x=-126;x<=126;x+=6)for(let z=-163;z<=77;z+=6){
+  const k=landAt(x,z),sum=k.reduce((a,b)=>a+b);
+  assert.ok(k.every(v=>v>=0&&v<=1)&&sum<1.0001,'ground weights stay in range');
+}
+console.log('OK ground of the regions');
+
 const fresh=mapMarks(defaultSave()),ids=(k,list)=>list.filter(m=>m.kind===k).map(m=>m.id);
 assert.deepEqual(ids('gates',fresh),[],'unopened realms stay secret');
 assert.deepEqual(ids('tasks',fresh).sort(),['dragon','goblin','oak','troll']);

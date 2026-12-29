@@ -130,7 +130,7 @@ W pauzie wybierz „Zmierz płynność · 20 s”. Jedź przez interesujący Ci�
 - `dist/adventure.js` steruje lotem, zagadkami i finałem. `dist/story.js` opisuje rozdziały i nagrody, a `dist/journal.js` tworzy dziennik.
 - `dist/art.js`, `dist/realms.js` i `dist/wonders.js` budują skrzydła, wyspy, dodatkowe krainy i pogodę w Three.js.
 - `dist/effects.js`, `dist/audio.js` i `dist/interface.js` odpowiadają za efekty, dźwięk i interfejs.
-- `source/make_models.py` generuje modele GLB i animacje szkieletowe w Blenderze. `source/make_materials.py` tworzy mapy sierści i tkaniny przy użyciu NumPy i Pillow. `source/make_audio.py` przygotowuje polskie nagrania przy użyciu Piper i FFmpeg.
+- `source/make_models.py` generuje modele GLB i animacje szkieletowe w Blenderze. `source/make_materials.py` tworzy mapy sierści i tkaniny przy użyciu NumPy i Pillow. `source/make_ground.py` rysuje wzory podłoża krain (igliwie, koniczynę ze stokrotkami i żwir), a `dist/ground.js` je koloruje. `source/make_audio.py` przygotowuje polskie nagrania przy użyciu Piper i FFmpeg.
 - `licenses/` zawiera informacje o źródłach i licencjach. Wyniki testów znajdziesz w `TESTY.md`.
 
 ## Model wróżki i dźwięki
@@ -177,6 +177,6 @@ Repozytorium zawiera [22 obrazy źródłowe PNG](art/meshy). Aby odtworzyć z ni
 
 ## Grafika i wydajność
 
-Gra łączy fotograficzne materiały podłoża, skał, murów, kory i nieba z baśniowymi modelami postaci. Grzywa i ogon są animowane szkieletowo. Wysoka jakość udostępnia wybrane tekstury do 4K. Gra używa KTX2 i WebP. Skrypt `source/material_depth.py` pakuje do kanałów czerwonego, zielonego i niebieskiego odpowiednio okluzję otoczenia, chropowatość i wysokość. Mapy te odpowiadają za cieniowanie zagłębień i subtelną paralaksę blisko kamery. Tryb lekki wyłącza paralaksę. Jeżeli przeglądarka nie zdoła rozpakować KTX2, część materiałów może być mniej szczegółowa.
+Las, łąka, wzgórza i okolice zamku mają własne podłoże, a plamy koloru ukrywają powtarzanie się tekstury trawy z daleka. Gra łączy fotograficzne materiały podłoża, skał, murów, kory i nieba z baśniowymi modelami postaci. Grzywa i ogon są animowane szkieletowo. Wysoka jakość udostępnia wybrane tekstury do 4K. Gra używa KTX2 i WebP. Skrypt `source/material_depth.py` pakuje do kanałów czerwonego, zielonego i niebieskiego odpowiednio okluzję otoczenia, chropowatość i wysokość. Mapy te odpowiadają za cieniowanie zagłębień i subtelną paralaksę blisko kamery. Tryb lekki wyłącza paralaksę. Jeżeli przeglądarka nie zdoła rozpakować KTX2, część materiałów może być mniej szczegółowa.
 
 Podstawowy model doliny wczytuje się przy starcie. Podczas jazdy gra zmienia szczegółowość drzew i zasięg widocznej roślinności. Woda odbija kolor nieba obliczany w shaderze. Przy słabszej płynności zmień jakość w menu pauzy.
