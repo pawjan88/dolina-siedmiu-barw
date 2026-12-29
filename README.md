@@ -49,7 +49,7 @@ Skrypt wymaga nowego lub pustego katalogu docelowego. Kopiuje pliki gry i dodaje
 
 Lila ma tęczowy warkocz przepleciony złotymi kwiatami i skrzydła, które poruszają się w rytm jazdy. Kolory wybierane w stajni dotyczą Iskry.
 
-W Szepczącym Lesie słychać ptaki i wiatr w gałęziach. Zbliż się do kryształu, aby usłyszeć początek melodii. Odczaruj duszka i podjedź bliżej, a usłyszysz cały motyw. Rytm kopyt zależy od prędkości, a ich brzmienie od podłoża. Iskra rży, gdy odrywa się od ziemi. Głośnik na ekranie startowym i przełącznik w menu pauzy włączają lub wyciszają dźwięk.
+W Szepczącym Lesie słychać wiatr, odległą sowę i niski, tajemniczy akord. Co jakiś czas odzywają się szepty, szklane dzwonki albo zagubiony flet. Zbliż się do kryształu, aby usłyszeć początek melodii. Odczaruj duszka i podjedź bliżej, a usłyszysz całą, siedmiosekundową melodię. Cichnie ona, gdy mówi Lila. Rytm kopyt zależy od prędkości, a ich brzmienie od podłoża. Iskra rży, gdy odrywa się od ziemi. Głośnik na ekranie startowym i przełącznik w menu pauzy włączają lub wyciszają dźwięk.
 
 ## Nowa gra i powrót do zapisu
 
@@ -62,6 +62,7 @@ Z doliny wrócisz do tego menu przez pauzę i przycisk „Ekran startowy”.
 | Funkcja | Komputer | Tablet |
 | --- | --- | --- |
 | Jazda i skręt | WASD lub strzałki | Joystick |
+| Galop od razu | Shift z kierunkiem jazdy | – |
 | Skok | Spacja | Przycisk ze skokiem |
 | Tęcza | E lub lewy przycisk myszy na widoku gry | Przycisk z tęczą |
 | Pauza i ustawienia jakości | Esc lub ikona pauzy | Ikona pauzy |
@@ -80,7 +81,7 @@ Naciśnij spację, aby skoczyć z miejsca albo podczas jazdy. Jeden nacisk to je
 
 Wybierz ikonę domku. W stajni zobaczysz Iskrę z boku. W rzędach „Grzywa” i „Ogon” możesz wybrać dwa różne kolory. Pierwsze kółko przywraca naturalny odcień, a tęczowe kółko z plusem pozwala dobrać własny kolor.
 
-Dotknij każdej ozdoby, którą chcesz założyć. Możesz połączyć wszystkie sześć. Ponowne dotknięcie zdejmuje tylko tę ozdobę. „Zdejmij wszystkie” zachowuje kolory. Przy zablokowanych dodatkach znajdziesz wskazówki. Pomoc smokowi lub zebranie trzech pereł odblokowuje liliowe pasemka, które można nałożyć na dowolną grzywę.
+Dotknij każdej ozdoby, którą chcesz założyć. Możesz połączyć wszystkie dziewięć. Trzy z nich czekają w skrzyniach: naszyjnik z dzwonków, tęczowy pióropusz i sakwy odkrywcy. Ponowne dotknięcie zdejmuje tylko tę ozdobę. „Zdejmij wszystkie” zachowuje kolory. Przy zablokowanych dodatkach znajdziesz wskazówki. Pomoc smokowi lub zebranie trzech pereł odblokowuje liliowe pasemka, które można nałożyć na dowolną grzywę.
 
 Gra od razu zapisuje zmiany. Przy pierwszym wczytaniu dawnego zapisu zachowuje założoną ozdobę. Jeśli poprzednio wybrano liliową grzywę, grzywa i ogon zachowają ten odcień. Możesz je teraz zmieniać niezależnie.
 
@@ -88,11 +89,11 @@ Gra od razu zapisuje zmiany. Przy pierwszym wczytaniu dawnego zapisu zachowuje z
 
 1. Naciśnij przycisk z trójkątem i rusz w stronę gwiazdki. Zbierzesz ją, gdy tylko do niej podjedziesz. Tak samo zbiera się perły, podkowy i skrzynie. Złota gwiazdka w lewym górnym rogu pokazuje liczbę zebranych gwiazdek i ich łączną liczbę, np. 4 / 21.
 2. Skieruj Iskrę w stronę trolla i dotknij tęczy, żeby odzyskał kolory. Przytrzymaj przycisk, aby przedłużyć działanie czaru. Mocy zawsze wystarczy. Gdy w pobliżu nie ma celu, na ziemi wyrastają kwiaty.
-3. Minimapa w prawym górnym rogu pokazuje położenie Iskry i kierunek jazdy. Dotknij jej, żeby powiększyć mapę. Wybierz brakujący kryształ na mapie lub na liście u góry ekranu. Świetliki pokażą drogę. Wybierz ten sam kryształ ponownie, żeby je ukryć.
+3. Minimapa w prawym górnym rogu pokazuje położenie Iskry i kierunek jazdy. Dotknij jej, żeby powiększyć mapę. Zobaczysz na niej zadania, otwarte bramy krain, kryształy, brakujące gwiazdki i stajnię. Przyciski nad mapą pokazują lub ukrywają każdy rodzaj znaków. Różowa obwódka wyróżnia następny krok przygody, a dotknięcie znaku włącza świetliki. Wybierz brakujący kryształ na mapie lub na liście u góry ekranu. Świetliki pokażą drogę. Wybierz ten sam kryształ ponownie, żeby je ukryć.
 4. Każdego kryształu pilnuje skrzydlaty duszek. Przeczytaj podpowiedź na ekranie. Jednemu wystarczy pojedynczy czar, do drugiego trzeba się zbliżyć. Duszek echa wymaga dwóch osobnych czarów, a duszek wiatru reaguje na tęczę podczas skoku. Duszek odzyska kolor, a bańka zniknie. Podjedź do kryształu. Możesz też najpierw podjechać do bańki i dopiero wtedy dotknąć tęczy.
 5. Po zebraniu siedmiu kryształów otwórz mapę lub listę i wybierz „Wjedź na wielką tęczę”. Iskra stanie przy wjeździe. Przytrzymaj ↑ lub W aż do zjazdu na ziemię. Iskra sama podąży za łukiem. Od strony wodospadu ustaw się przodem do tęczy i tak samo wróć przez bramę zamku.
 
-Gra zapisuje nagrody, ozdoby i ostatnie bezpieczne miejsce w pamięci lokalnej przeglądarki. Używaj tego samego adresu, urządzenia i profilu. Jeśli w zapisanym miejscu Iskra nachodzi na drzewo, żywopłot lub ścianę, gra poszuka w pobliżu wolnego miejsca. Przy wczytywaniu zapisu sprzed wprowadzenia obecnego terenu wróci na łąkę. W obu przypadkach zachowa nagrody.
+Gra zapisuje nagrody, ozdoby i ostatnie bezpieczne miejsce w pamięci lokalnej przeglądarki. Jeśli gra jest otwarta w dwóch kartach, odkrycia z obu trafiają do wspólnego zapisu. Używaj tego samego adresu, urządzenia i profilu. Jeśli w zapisanym miejscu Iskra nachodzi na drzewo, żywopłot lub ścianę, gra poszuka w pobliżu wolnego miejsca. Przy wczytywaniu zapisu sprzed wprowadzenia obecnego terenu wróci na łąkę. W obu przypadkach zachowa nagrody.
 
 Gra pamięta odczarowane duszki, nawet jeśli odjedziesz przed zebraniem kryształu. Wcześniej zebrane kryształy nie wymagają ponownego odblokowania.
 
@@ -129,7 +130,7 @@ W pauzie wybierz „Zmierz płynność · 20 s”. Jedź przez interesujący Ci�
 - `dist/adventure.js` steruje lotem, zagadkami i finałem. `dist/story.js` opisuje rozdziały i nagrody, a `dist/journal.js` tworzy dziennik.
 - `dist/art.js`, `dist/realms.js` i `dist/wonders.js` budują skrzydła, wyspy, dodatkowe krainy i pogodę w Three.js.
 - `dist/effects.js`, `dist/audio.js` i `dist/interface.js` odpowiadają za efekty, dźwięk i interfejs.
-- `source/make_models.py` generuje modele GLB i animacje szkieletowe w Blenderze. `source/make_materials.py` tworzy mapy sierści i tkaniny przy użyciu NumPy i Pillow. `source/make_audio.py` przygotowuje polskie nagrania przy użyciu Piper i FFmpeg.
+- `source/make_models.py` generuje modele GLB i animacje szkieletowe w Blenderze. `source/make_materials.py` tworzy mapy sierści i tkaniny przy użyciu NumPy i Pillow. `source/make_ground.py` rysuje wzory podłoża krain (igliwie, koniczynę ze stokrotkami i żwir), a `dist/ground.js` je koloruje. `source/cut_voices.py` przygotowuje polskie nagrania przy użyciu NumPy i FFmpeg.
 - `licenses/` zawiera informacje o źródłach i licencjach. Wyniki testów znajdziesz w `TESTY.md`.
 
 ## Model wróżki i dźwięki
@@ -143,13 +144,13 @@ blender -b --factory-startup --python-exit-code 1 -P source/make_models.py -- --
 node source/make_wings.cjs
 ```
 
-Skrypt dźwiękowy wymaga NumPy, SciPy i FFmpeg. Pobierz dwa nagrania wskazane w `licenses/ZASOBY.md` i podaj ścieżki w kolejności widocznej w poleceniu.
+Skrypt dźwiękowy wymaga NumPy, SciPy i FFmpeg. Pobierz nagranie rżenia wskazane w `licenses/ZASOBY.md` i podaj jego ścieżkę. Bez niej skrypt odtworzy tylko las i kryształy.
 
 ```sh
-python3 source/make_sounds.py Bourne_Woods_2020-05-07_0750.mp3 Wiehern.ogg
+python3 source/make_sounds.py Wiehern.ogg
 ```
 
-Dodatkowe 23 kwestie w wersji 12 można odtworzyć poleceniem `python3 source/voices12.py pl_PL-gosia-medium.onnx`. Potrzebne są moduł `piper_tts`, FFmpeg i pliki modelu Gosia.
+Wszystkie 43 kwestie Lili nagrano głosem „Hanna” z ElevenLabs. Surowe nagrania są w `source/takes`, a polecenie `python3 source/cut_voices.py` tnie je na pliki gry. Skrypty `source/make_audio.py` i `source/voices12.py` tworzą wcześniejszy głos Piper i nadpisują obecne nagrania.
 
 ## Edycja świata w Blenderze
 
@@ -176,6 +177,6 @@ Repozytorium zawiera [22 obrazy źródłowe PNG](art/meshy). Aby odtworzyć z ni
 
 ## Grafika i wydajność
 
-Gra łączy fotograficzne materiały podłoża, skał, murów, kory i nieba z baśniowymi modelami postaci. Grzywa i ogon są animowane szkieletowo. Wysoka jakość udostępnia wybrane tekstury do 4K. Gra używa KTX2 i WebP. Skrypt `source/material_depth.py` pakuje do kanałów czerwonego, zielonego i niebieskiego odpowiednio okluzję otoczenia, chropowatość i wysokość. Mapy te odpowiadają za cieniowanie zagłębień i subtelną paralaksę blisko kamery. Tryb lekki wyłącza paralaksę. Jeżeli przeglądarka nie zdoła rozpakować KTX2, część materiałów może być mniej szczegółowa.
+Las, łąka, wzgórza i okolice zamku mają własne podłoże, a plamy koloru ukrywają powtarzanie się tekstury trawy z daleka. Gra łączy fotograficzne materiały podłoża, skał, murów, kory i nieba z baśniowymi modelami postaci. Grzywa i ogon są animowane szkieletowo. Wysoka jakość udostępnia wybrane tekstury do 4K. Gra używa KTX2 i WebP. Skrypt `source/material_depth.py` pakuje do kanałów czerwonego, zielonego i niebieskiego odpowiednio okluzję otoczenia, chropowatość i wysokość. Mapy te odpowiadają za cieniowanie zagłębień i subtelną paralaksę blisko kamery. Tryb lekki wyłącza paralaksę. Jeżeli przeglądarka nie zdoła rozpakować KTX2, część materiałów może być mniej szczegółowa.
 
 Podstawowy model doliny wczytuje się przy starcie. Podczas jazdy gra zmienia szczegółowość drzew i zasięg widocznej roślinności. Woda odbija kolor nieba obliczany w shaderze. Przy słabszej płynności zmień jakość w menu pauzy.

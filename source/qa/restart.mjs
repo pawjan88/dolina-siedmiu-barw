@@ -19,7 +19,7 @@ globalThis.fetch=async url=>new Response(await readFile(new URL('../../dist/'+ur
 Object.defineProperties(doc.getElementById('view'),{clientWidth:{value:1280},clientHeight:{value:800}});
 let advance,clock=1000;
 const saved={...defaultSave(),started:true,sound:false,quality:"light",safe:STABLE,
-  owned:["none","bow"],wear:["bow"],maneColor:"#553311",tailColor:"#bb1166",items:ITEMS.map(a=>a.id),crystals:CRYSTALS.map(g=>g.id),
+  owned:["none","bow","bells","plume","bags"],wear:["bow"],maneColor:"#553311",tailColor:"#bb1166",items:ITEMS.map(a=>a.id),crystals:CRYSTALS.map(g=>g.id),
   quests:["oak","troll","goblin","guard-ruby"]};
 win.localStorage.setItem("dolina-v1",JSON.stringify(saved));
 win.localStorage.setItem("other-key","unchanged");
@@ -69,7 +69,8 @@ for(let turn=0;turn<2;turn++){
   assert.ok(el('cover').hidden&&el('overlay').hidden&&!el('hud').hidden);
   assert.equal(doc.activeElement,el('view'));
   run(.1);
-  const expected={...defaultSave({sound:false,quality:'light'}),started:true};
+  assert.ok(qa.state.run>0);
+  const expected={...defaultSave({sound:false,quality:'light'}),started:true,run:qa.state.run};
   assert.deepEqual(qa.state,expected);
   assert.deepEqual(readSave(win.localStorage),expected);
   assert.equal(win.localStorage.getItem('other-key'),'unchanged');

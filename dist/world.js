@@ -1,3 +1,4 @@
+import {landAt,landShader,plantTint} from './ground.js';
 import { gardenDistance, hedgeClearance } from './garden.js';
 import {scenery} from './scenery.js';
 import * as T from 'three';
@@ -80,7 +81,7 @@ function sky(scene){
 function terrain(scene,packs,obstacles){
   const g=new T.PlaneGeometry(252,240,288,304);
   g.rotateX(-Math.PI/2);g.translate(0,0,-43);
-  const p=g.attributes.position,uv=g.attributes.uv,blend=new Float32Array(p.count*3);
+  const p=g.attributes.position,uv=g.attributes.uv,blend=new Float32Array(p.count*3),land=new Float32Array(p.count*4);
   const ao=new Float32Array(p.count).fill(1);
   // Gentle ambient occlusion under canopies and along the feet of walls.
   for(const o of obstacles){
@@ -95,7 +96,7 @@ function terrain(scene,packs,obstacles){
   }
   for(let i=0;i<p.count;i++){
     const x=p.getX(i),z=p.getZ(i),k=i%289+(304-Math.floor(i/289))*289;
-    p.setY(i,height(x,z));uv.setXY(i,x*.235,z*.235);
+    p.setY(i,height(x,z));uv.setXY(i,x*.235,z*.235);land.set(landAt(x,z),i*4);
     blend[i*3]=field[k*4+2]/255;
     blend[i*3+1]=field[k*4+3]/255;
     if(gardenDistance(x,z)<1.9){
@@ -106,12 +107,13 @@ function terrain(scene,packs,obstacles){
     }
     blend[i*3+2]=ao[i]*(.97+.16*Math.sin(x*.069+z*.083)+.06*Math.sin(z*.45));
   }
-  g.setAttribute('aBlend',new T.BufferAttribute(blend,3));g.computeVertexNormals();
+  g.setAttribute('aBlend',new T.BufferAttribute(blend,3));g.setAttribute('aLand',new T.BufferAttribute(land,4));g.computeVertexNormals();
   const grassN=texture('grass-normal-2k.webp'),grassR=texture('grass-rough-2k.webp');
   const m=mat('#f3f5d6',{normalMap:grassN,normalScale:new T.Vector2(.29,.29),roughnessMap:grassR,roughness:.95});
   const sandN=texture('sand-normal-2k.webp'),rockN=texture('rock-normal-2k.webp');
   const sandR=texture('sand-rough-2k.webp'),rockR=texture('rock-rough-2k.webp');
   const uniforms={
+    uLand:{value:texture('ground-patterns.webp')},
     reliefStrength:{value:1},sandN:{value:sandN},rockN:{value:rockN},sandR:{value:sandR},rockR:{value:rockR},
     uGrass:{value:packs.grass.attach(t=>uniforms.uGrass.value=t)},
     uSand:{value:packs.sand.attach(t=>uniforms.uSand.value=t)},
@@ -119,9 +121,9 @@ function terrain(scene,packs,obstacles){
   };
   m.onBeforeCompile=(s)=>{
     Object.assign(s.uniforms,uniforms);
-    s.vertexShader='attribute vec3 aBlend; varying vec3 vBlend; varying vec2 vGroundUv;\n'+s.vertexShader;
-    s.vertexShader=s.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\nvBlend=aBlend;vGroundUv=uv;');
-    s.fragmentShader=`uniform float reliefStrength; uniform sampler2D uGrass,uSand,uRock,sandN,rockN,sandR,rockR; varying vec3 vBlend; varying vec2 vGroundUv;\n`+s.fragmentShader;
+    s.vertexShader='attribute vec3 aBlend; attribute vec4 aLand; varying vec4 vLand; varying vec3 vBlend; varying vec2 vGroundUv;\n'+s.vertexShader;
+    s.vertexShader=s.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\nvBlend=aBlend;vLand=aLand;vGroundUv=uv;');
+    s.fragmentShader=`uniform float reliefStrength; uniform sampler2D uGrass,uSand,uRock,sandN,rockN,sandR,rockR; varying vec3 vBlend; varying vec2 vGroundUv;\n${landShader}`+s.fragmentShader;
     // The R/G/B channels of each data map hold occlusion, roughness and height.
     // Sample only layers present at this pixel. Explicit gradients keep mip levels
     // stable through conditional branches and the small near-field parallax shift.
@@ -135,13 +137,16 @@ function terrain(scene,packs,obstacles){
       float detail=1.-smoothstep(6.,23.,length(vViewPosition));
       vec2 offset=eyeWorld.xz/max(.44,abs(eyeWorld.y))*detail*reliefStrength;
       vec3 albedo=vec3(0.),dataPBR=vec3(0.),localN=vec3(0.);
+      // Implicit derivatives need uniform control flow, so read the pattern here.
+      vec3 pattern=landPattern(uvA);
+      float far=smoothstep(13.,60.,length(vViewPosition));
       if(layer.x>.001){
         vec3 dataG=textureGrad(roughnessMap,uvA,dx,dy).rgb;
         vec2 st=uvA+offset*(dataG.b-.5)*.010;
         vec2 uvB=vec2(uvA.x*.76-uvA.y*.65,uvA.x*.65+uvA.y*.76)*.53+4.17;
         float patchMix=(.46+.28*sin(uvA.x*.78+uvA.y*.71)*cos(uvA.y*.52))*(1.-detail*.60);
         vec3 grass=mix(textureGrad(uGrass,st*rowOrder,dx*rowOrder,dy*rowOrder).rgb,textureGrad(uGrass,uvB*rowOrder,dx*rowOrder*.53,dy*rowOrder*.53).rgb,patchMix);
-        albedo+=layer.x*grass*vec3(.88,1.14,.68);
+        albedo+=layer.x*landColour(grass*vec3(.88,1.14,.68),pattern,uvA,far);
         dataPBR+=layer.x*dataG;
         localN+=layer.x*textureGrad(normalMap,st,dx,dy).xyz;
       }
@@ -182,12 +187,13 @@ function terrain(scene,packs,obstacles){
   const lightGround=new T.MeshLambertMaterial({color:'#f9f8e6'});
   lightGround.onBeforeCompile=s=>{
     Object.assign(s.uniforms,uniforms);
-    s.vertexShader='attribute vec3 aBlend; varying vec3 vBlend; varying vec2 vGroundUv;\n'+s.vertexShader;
-    s.vertexShader=s.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\nvBlend=aBlend;vGroundUv=uv;');
-    s.fragmentShader='uniform sampler2D uGrass,uSand,uRock; varying vec3 vBlend; varying vec2 vGroundUv;\n'+s.fragmentShader;
+    s.vertexShader='attribute vec3 aBlend; attribute vec4 aLand; varying vec4 vLand; varying vec3 vBlend; varying vec2 vGroundUv;\n'+s.vertexShader;
+    s.vertexShader=s.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\nvBlend=aBlend;vLand=aLand;vGroundUv=uv;');
+    s.fragmentShader='uniform sampler2D uGrass,uSand,uRock; varying vec3 vBlend; varying vec2 vGroundUv;\n'+landShader+s.fragmentShader;
     s.fragmentShader=s.fragmentShader.replace('#include <map_fragment>',`
       vec2 uvA=vGroundUv*vec2(1.,-1.);
-      vec3 a=texture2D(uGrass,uvA).rgb*vec3(.85,1.14,.69);
+      float far=smoothstep(13.,60.,length(vViewPosition));
+      vec3 a=landColour(texture2D(uGrass,uvA).rgb*vec3(.85,1.14,.69),landPattern(vGroundUv),vGroundUv,far);
       vec3 b=texture2D(uSand,uvA*.81).rgb*vec3(1.26,1.04,.83);
       vec3 c=texture2D(uRock,uvA*.65).rgb*vec3(.88,.9,.95);
       diffuseColor.rgb*=vBlend.z*mix(mix(a,b,vBlend.x),c,vBlend.y);
@@ -303,7 +309,7 @@ function plants(scene,time,quality){
     geometry.setAttribute('slopeAt',new T.InstancedBufferAttribute(slopes,2));
     const mesh=new T.InstancedMesh(geometry,grass,arr.length);
     arr.forEach((v,i)=>setInstanced(mesh,i,v.x,height(v.x,v.z)-.12,v.z,.76+v.s*.64,.48+v.r*.75,.99,0,v.a,0,
-      ['#d5e0bb','#edffcc','#bdd6ad','#fff6b8','#d8eabd'][Math.floor(v.c*5)]));
+      plantTint(new T.Color(['#d5e0bb','#edffcc','#bdd6ad','#fff6b8','#d8eabd'][Math.floor(v.c*5)]),v.x,v.z)));
     mesh.receiveShadow=true;scene.add(mesh);mesh.computeBoundingSphere();
     tiles.push({mesh,x:xi*32+16,z:zi*32+16,total:arr.length});
   }

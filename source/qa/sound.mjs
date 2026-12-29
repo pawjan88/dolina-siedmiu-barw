@@ -72,8 +72,8 @@ const hoofs=()=>played('hoof-').length;
 const forest=()=>played('woods').filter(s=>s.end===undefined);
 const mute=()=>doc.querySelector('.sound').click();
 const wait=async()=>{
-  for(let n=0;n<40&&files.size<13;n++)await new Promise(r=>setTimeout(r,10));
-  assert.equal(files.size,13);assert.equal(new Set(files.values()).size,13);
+  for(let n=0;n<40&&files.size<16;n++)await new Promise(r=>setTimeout(r,10));
+  assert.equal(files.size,16);assert.equal(new Set(files.values()).size,16);
 };
 assert.equal(count,0);
 el('play').click();await wait();run(.5);assert.equal(count,1);
@@ -93,6 +93,9 @@ test('Four hoof recordings, silent flight and rest, one whinny per keyboard and 
 const woods=()=>{qa.teleport({x:43,z:-22,yaw:0});run(.55);};
 woods();assert.equal(forest().length,1);assert.ok(forest()[0].loop&&forest()[0].output.gain.value>.3);
 run(1);assert.equal(forest().length,1);
+assert.equal(forest()[0].loopEnd-forest()[0].loopStart,30);
+const mist=played('mist-').length;run(24);assert.ok(played('mist-').length>mist&&played('mist-').length<mist+5,'rare forest sounds');
+qa.teleport({x:43,z:-22,yaw:0});run(.55);
 el('pause-button').click();run(.5);assert.equal(forest().length,0);
 el('close').click();run(.4);assert.equal(forest().length,1);
 win.dispatchEvent(new win.Event('blur'));run(.35);assert.equal(forest().length,0);

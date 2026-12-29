@@ -36,14 +36,14 @@ export const ITEMS = [
   {id:'s4',type:'star',x:33,z:-6}, {id:'s5',type:'star',x:39,z:-35}, {id:'s6',type:'star',x:47,z:-12},
   {id:'s7',type:'star',x:64,z:-51}, {id:'s8',type:'star',x:-25,z:-20}, {id:'s9',type:'star',x:-66,z:-20},
   {id:'s10',type:'star',x:-30,z:-84}, {id:'s11',type:'star',x:15,z:-63}, {id:'s12',type:'star',x:2,z:-91},
-  {id:'s13',type:'star',x:57,z:-75}, {id:'s14',type:'star',x:76,z:-93.5}, {id:'s15',type:'star',x:47,z:-113},
+  {id:'s13',type:'star',x:57,z:-75}, {id:'s14',type:'star',x:83,z:-92}, {id:'s15',type:'star',x:47,z:-113},
   {id:'s16',type:'star',x:41,z:-113}, {id:'s17',type:'star',x:-16,z:-112}, {id:'s18',type:'star',x:-6,z:-45},
   {id:'s19',type:'star',x:-30,z:14}, {id:'s20',type:'star',x:47,z:26}, {id:'s21',type:'star',x:9,z:45},
   {id:'pearl1',type:'pearl',x:-63.2,z:-68.5}, {id:'pearl2',type:'pearl',x:-65,z:-25},
   {id:'pearl3',type:'pearl',x:-36,z:-28.3}, {id:'shoe1',type:'shoe',x:-16,z:-88},
   {id:'shoe2',type:'shoe',x:15,z:15}, {id:'shoe3',type:'shoe',x:66,z:-92},
-  {id:'chest1',type:'chest',x:47,z:-41}, {id:'chest2',type:'chest',x:29,z:-119},
-  {id:'chest3',type:'chest',x:-80,z:-42}
+  {id:'chest1',type:'chest',x:47,z:-41,reward:'bells'}, {id:'chest2',type:'chest',x:29,z:-119,reward:'plume'},
+  {id:'chest3',type:'chest',x:-80,z:-42,reward:'bags'}
 ];
 const stars=ITEMS.filter(item=>item.type==='star');
 export const STAR_TOTAL=stars.length;
@@ -62,9 +62,12 @@ export const ACCESSORIES = [
   {id:'bow',name:'Kokarda z maków',detail:'Podarunek od trolla',icon:'flower'},
   {id:'wreath',name:'Wianek polnych kwiatów',detail:'Zbierz 4 gwiazdki',icon:'flower'},
   {id:'crown',name:'Perłowa korona',detail:'Odkryj perłę w grocie',icon:'pearl'},
-  {id:'saddle',name:'Czaprak z gwiazdkami',detail:'Pomóż chochlikowi lub znajdź skrzynię',icon:'star'},
+  {id:'saddle',name:'Czaprak z gwiazdkami',detail:'Pomóż chochlikowi',icon:'star'},
   {id:'mane',name:'Liliowe pasemka',detail:'Pomóż chmurkowemu smokowi lub zbierz 3 perły',icon:'crystal'},
-  {id:'trail',name:'Świetliste kopyta',detail:'Zbierz 3 podkowy',icon:'shoe'}
+  {id:'trail',name:'Świetliste kopyta',detail:'Zbierz 3 podkowy',icon:'shoe'},
+  {id:'bells',name:'Naszyjnik z dzwonków',detail:'Otwórz skrzynię chochlika',icon:'chest'},
+  {id:'plume',name:'Tęczowy pióropusz',detail:'Otwórz skrzynię w labiryncie',icon:'chest'},
+  {id:'bags',name:'Sakwy odkrywcy',detail:'Otwórz skrzynię za jeziorem',icon:'chest'}
 ];
 export const HAY = [[7,15],[10.1,13],[13,15],[-13,7],[-18,-1],[18,-9]];
 export const RAINBOW_START = { x:-11.65,z:-108.55 };
@@ -206,7 +209,7 @@ export function targetFor(x,z,yaw,targets,range=18,visible=()=>true) {
 }
 export const hairColour=value=>typeof value==='string'&&/^#[a-f0-9]{6}$/i.test(value)?value.toLowerCase():'natural';
 export const defaultSave = ({sound=true,quality='auto'}={}) => ({
-  version:2,bestFlight:0,items:[],crystals:[],quests:[],owned:['none'],wear:[],maneColor:'natural',tailColor:'natural',safe:{...START},sound,quality,started:false
+  version:2,run:0,bestFlight:0,items:[],crystals:[],quests:[],owned:['none'],wear:[],maneColor:'natural',tailColor:'natural',safe:{...START},sound,quality,started:false
 });
 export function readSave(storage) {
   const fallback=defaultSave();
@@ -216,7 +219,9 @@ export function readSave(storage) {
     for(const key of ['items','crystals','quests','owned']){
       if(Array.isArray(data[key])) fallback[key]=[...new Set(data[key].filter(id=>typeof id==='string'))];
     }
-    fallback.owned=[...new Set(['none',...fallback.owned.filter(id=>ACCESSORIES.some(a=>a.id===id))])];
+    // Chests opened before they had rewards of their own still count.
+    const chests=ITEMS.filter(a=>a.reward&&fallback.items.includes(a.id)).map(a=>a.reward);
+    fallback.owned=[...new Set(['none',...[...fallback.owned,...chests].filter(id=>ACCESSORIES.some(a=>a.id===id))])];
     fallback.crystals=fallback.crystals.filter(id=>CRYSTALS.some(g=>g.id===id));
     const legacy=typeof data.wear==='string';
     const pieces=legacy?[data.wear]:Array.isArray(data.wear)?data.wear:[];
@@ -233,10 +238,23 @@ export function readSave(storage) {
     if(typeof data.sound==='boolean') fallback.sound=data.sound;
     if(['auto','light','high'].includes(data.quality)) fallback.quality=data.quality;
     // Older saves can contain rewards without an explicit started flag.
+    if(Number.isFinite(data.run)&&data.run>0)fallback.run=data.run;
     if(Number.isFinite(data.bestFlight)&&data.bestFlight>0)fallback.bestFlight=data.bestFlight;
     fallback.started=!!(data.started||fallback.items.length||fallback.crystals.length||fallback.quests.length||fallback.owned.length>1);
   } catch { return fallback; }
   return fallback;
+}
+// Another tab may have saved the same adventure in the meantime. Take over its
+// discoveries. Returns 'stale' if that tab has started a newer adventure.
+export function mergeSave(state,stored){
+  if(stored.run>state.run)return 'stale';
+  if(stored.run<state.run)return '';
+  let changed='';
+  for(const key of ['items','crystals','quests','owned'])for(const id of stored[key]){
+    if(!state[key].includes(id)){state[key].push(id);changed='merged';}
+  }
+  if(stored.bestFlight&&(!state.bestFlight||stored.bestFlight<state.bestFlight))state.bestFlight=stored.bestFlight;
+  return changed;
 }
 export function writeSave(storage,state) {
   try { storage.setItem('dolina-v1',JSON.stringify(state)); } catch { /* Continue without storage. */ }
