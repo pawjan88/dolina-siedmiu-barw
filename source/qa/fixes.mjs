@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
 import {Window} from 'happy-dom';
 import {ITEMS,CRYSTALS,START,STABLE,RAINBOW_START,rainbowPoint,defaultSave,readSave,mergeSave,distance,height} from '../../dist/valley.js';
-import {islands} from '../../dist/story.js';
+import {islands,mapMarks} from '../../dist/story.js';
 import {trailField} from '../../dist/trail.js';
 
 const win=new Window({url:'http://localhost:3000'}),doc=win.document;
@@ -73,6 +73,25 @@ assert.ok(tip[0]<mid[0]-5&&Math.abs(tip[1]-mid[1])<1,'map arrow points west');
 el('close').click();
 el('home-button').click();assert.equal(el('region').textContent,'Zamek Siedmiu Barw');el('close').click();
 console.log('OK map arrow and region name in the stable');
+
+const fresh=mapMarks(defaultSave()),ids=(k,list)=>list.filter(m=>m.kind===k).map(m=>m.id);
+assert.deepEqual(ids('gates',fresh),[],'unopened realms stay secret');
+assert.deepEqual(ids('tasks',fresh).sort(),['dragon','goblin','oak','troll']);
+assert.equal(ids('stars',fresh).length,21);assert.equal(fresh.find(m=>m.main).id,'troll');
+const later=mapMarks({...defaultSave(),items:['s2'],quests:['troll','garden','goblin','oak','firefly']});
+assert.ok(later.find(m=>m.id==='moon').done&&!ids('stars',later).includes('s2')&&later.find(m=>m.main).id==='dragon');
+el('map-button').click();
+const layer=id=>doc.querySelector('[data-layer="'+id+'"]'),canvas=()=>doc.querySelector('.map-canvas');
+const tap=(x,z)=>{const c=canvas();c.getBoundingClientRect=()=>({left:0,top:0,width:760,height:460});
+  c.dispatchEvent(new win.MouseEvent('click',{clientX:380+x*3.55,clientY:317+z*2.17,bubbles:true}));};
+layer('stars').click();assert.equal(layer('stars').getAttribute('aria-pressed'),'false');
+tap(9,45);assert.equal(qa.ui.dialog,'map','hidden stars do not react');
+layer('stars').click();tap(9,45);assert.equal(qa.ui.dialog,'');run(.4);
+assert.match(el('direction12').textContent,/Gwiazdka/);
+qa.teleport({x:-10,z:-80,yaw:0});el('map-button').click();tap(STABLE.x,STABLE.z);run(.4);
+assert.match(el('direction12').textContent,/Stajnia/);
+qa.teleport(STABLE);run(.5);assert.doesNotMatch(el('direction12').textContent,/Stajnia/,'guide ends at the stable');
+console.log('OK map layers, secrets and routes from marks');
 
 s.quests.push('garden','firefly','dragon');qa.teleport({x:58,z:-76,yaw:0});run(.1);press('KeyE');
 assert.equal(qa.ui.dialog,'tune');

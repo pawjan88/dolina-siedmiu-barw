@@ -303,3 +303,16 @@ button.gem-row:enabled:hover{background:#dce9c6}
 
 /* The stable view frames Lila and Iskra, so the riding controls step aside. */
 #app:has(.overlay.stable-view:not([hidden])) #hud{visibility:hidden}
+
+/* Layers of the large map double as its legend. */
+.map-layers{display:flex;flex-wrap:wrap;gap:7px;margin-top:10px}
+.map-layers button{display:inline-flex;align-items:center;gap:7px;min-height:40px;padding:6px 13px;border-radius:20px;border:2px solid #b8c7ae;background:transparent;color:#4d6356;font-weight:600;font-size:.86rem}
+.map-layers button[aria-pressed="true"]{background:#dcebc0;border-color:#4b7a55;color:#1d4a34}
+.map-layers button[aria-pressed="false"] i{opacity:.35}
+.map-layers i,.map-key i{display:inline-block;width:12px;height:12px;flex:none}
+.dot-tasks{background:#d2561f;border-radius:50%}
+.dot-gates{background:#5a4fae;border-radius:6px 6px 0 0}
+.dot-gems{background:#fff8e4;border:2px solid #4b6a57;transform:rotate(45deg) scale(.8)}
+.dot-stars{background:#e9ab1c;clip-path:polygon(50% 0,63% 35%,100% 38%,71% 61%,81% 98%,50% 77%,19% 98%,29% 61%,0 38%,37% 35%)}
+.dot-home{background:#b0603a;clip-path:polygon(50% 0,100% 50%,85% 50%,85% 100%,15% 100%,15% 50%,0 50%)}
+@media(max-width:560px){.map-layers{display:grid;grid-template-columns:1fr 1fr}.map-layers button{padding:5px 9px;font-size:.8rem}}

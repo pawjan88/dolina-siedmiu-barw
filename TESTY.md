@@ -25,6 +25,7 @@ npm test
 - Każda skrzynia ma własną ozdobę, także w starszych zapisach.
 - Dwie karty łączą postępy. Karta ze starą wyprawą nie nadpisuje nowej gry.
 - Strzałka na dużej mapie pokazuje kierunek jazdy, a w stajni widać właściwą nazwę okolicy.
+- Duża mapa pokazuje tylko odkryte zadania i bramy, filtruje znaki, a dotknięcie znaku wyznacza drogę, także do stajni.
 - Pierwsza nuta powtórzona w pieśni smoka zaczyna nową próbę.
 - Lot omija wieże górą, start z tęczy jest blokowany tak samo dla F i dziennika, a wyścig kończy się po odlocie z trasy.
 

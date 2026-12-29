@@ -1,6 +1,6 @@
 import * as T from 'three';
 import {height,inside,starCount,distance,direction,rainbowRoute,steer} from './valley.js';
-import {landmarks,gates,seeds,islands,rings,flight,has,complete,voices,chapters,guardRule,guardText,prizes} from './story.js';
+import {landmarks,gates,gateOpen,seeds,islands,rings,flight,has,complete,voices,chapters,guardRule,guardText,prizes} from './story.js';
 import {skyGarden,wings,shadow} from './art.js';
 import {makeRealm} from './realms.js';
 import {wonders} from './wonders.js';
@@ -21,7 +21,7 @@ export function createAdventure({scene,world,horse,ambient,p,state:s,audio,ui,lo
  let paired='',pairUntil=0,deck=-1,sequence=0,cinema=0,ending=false,echo,echoMixer,narrateUntil=0;
  let turnAngle=null,lastAngle=null,vx=0,vz=0,stepAt=0,help='',hintAt=0,daylight=1,aim=0,lastText='',line=null,unlocked=false;
  const point=id=>landmarks.find(a=>a.id===id);
- const gateReady=a=>done(a.unlock)&&(a.id!=='moon'||(done('goblin')&&done('oak')));
+ const gateReady=a=>gateOpen(s,a);
  const nowEnabled=()=>flight(s)||trial;
  function flag(id){
   if(done(id))return;

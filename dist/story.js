@@ -1,5 +1,5 @@
 // The journal derives its next step from permanent discoveries, in any order.
-import {ITEMS,CRYSTALS,QUESTS,starCount,regionAt,REGIONS} from './valley.js';
+import {ITEMS,CRYSTALS,QUESTS,STABLE,starCount,regionAt,REGIONS} from './valley.js';
 export const islands=[
  {x:0,z:-28,y:40,r:13,name:'Wyspa Wiatru',color:0x96eddf},
  {x:57,z:-55,y:48,r:12,name:'Wyspa Zorzy',color:0xf4abe8},
@@ -19,7 +19,8 @@ export const landmarks=[
  {x:29,z:-101,id:'gate1',name:'Brama słońca'},
  {x:23,z:-113,id:'gate2',name:'Brama księżyca'},
  {x:58,z:-79,id:'tune',name:'Pieśń smoka'},
- ...gates,...QUESTS
+ ...gates,...QUESTS,
+ {x:STABLE.x,z:STABLE.z,id:'stable',name:'Stajnia Iskry'}
 ];
 export const rooms={
  moon:{name:'Las Księżycowy',voice:'forest12',hint:'Rozświetl lampiony w kolejności światełek',flag:'firefly',objects:[[-7,6],[8,-3],[0,-15]]},
@@ -84,6 +85,24 @@ export function chapters(s){
  step('VII','Siostry ponad chmurami',done('final')?'':!flight(s)?null:!done('bell0')||!done('bell1')||!done('bell2')?'sky':complete(s)?'echo':null,
  complete(s)?'Przywołaj Echo':'Obudź dzwony · '+[0,1,2].filter(i=>done('bell'+i)).length+'/3','Zbliż się do dzwonu każdej wyspy i zagraj tęczą. Po ukończeniu pozostałych rozdziałów zagraj jeszcze raz na Wyspie Sióstr.');
  return list;
+}
+// Everything the large map can show, in drawing order. Places the story has
+// not revealed yet stay hidden.
+export const gateOpen=(s,a)=>has(s,a.unlock)&&(a.id!=='moon'||(has(s,'goblin')&&has(s,'oak')));
+export function mapMarks(s){
+ const main=objective(s),open=chapters(s).map(c=>c.target).filter(Boolean),marks=[];
+ const add=(kind,a,extra)=>marks.push({kind,id:a.id,name:a.name,x:a.x,z:a.z,main:a.id===main,...extra});
+ for(const [i,a] of ITEMS.filter(a=>a.type==='star').entries())
+  if(!s.items.includes(a.id))add('stars',{...a,name:'Gwiazdka '+(i+1)});
+ for(const a of gates)if(gateOpen(s,a))add('gates',a,{done:has(s,rooms[a.id].flag)});
+ for(const a of CRYSTALS)add('gems',a,{done:s.crystals.includes(a.id),color:a.color});
+ const seedTime=has(s,'troll')&&!has(s,'garden');
+ for(const a of landmarks){
+  if(gates.includes(a)||has(s,a.id))continue;
+  if(['troll','goblin','oak','dragon'].includes(a.id)||open.includes(a.id)||(seedTime&&seeds.includes(a)))add('tasks',a);
+ }
+ add('home',landmarks.find(a=>a.id==='stable'));
+ return marks;
 }
 export function objective(s){
  const c=chapters(s).find(q=>q.target);

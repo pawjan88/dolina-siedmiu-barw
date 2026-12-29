@@ -100,6 +100,7 @@ function guideTo(id){
 }
 function tickTrail(){
   if(!guideTarget||p.deck||adv?.special){trailLight.count=0;return;}
+  if(guideTarget.id==='stable'&&distance(p.x,p.z,guideTarget)<5){guideTo(null);return;}
   if(elapsed-lastGuide>.21){
     guideLine=guide.route(p,38);lastGuide=elapsed;
   }
