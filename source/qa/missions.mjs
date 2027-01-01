@@ -58,9 +58,47 @@ assert.equal(ground(qa.p.x,qa.p.z).kind,'wood');
 qa.teleport({x:-63.2,z:-65.4,yaw:0});key('KeyE');key('KeyW');run(1.34);key('KeyW',false);key('KeyE',false);
 assert.ok(qa.state.owned.includes('crown')&&qa.state.crystals.includes('citrine'));
 test('Wooden crossing and cave crown.');
-qa.teleport({x:-45,z:-26,yaw:0});key('KeyW');run(3.2);key('KeyW',false);run(.55);
-assert.ok(ground(qa.p.x,qa.p.z).y>-.55);
-test('Return from deep water.');
+// Swim through the middle from every side. Nothing may carry Iskra back.
+{
+  const {LAKE,shore,direction,SWIM}=await import('../../dist/valley.js');
+  const {trailField}=await import('../../dist/trail.js');
+  let crossed=0;
+  for(let i=0;i<12;i++){
+    const a=i*Math.PI/6,cos=Math.cos(a),sin=Math.sin(a);
+    let from=null;
+    for(let r=1.12;r>.7&&!from;r-=.04){
+      const x=LAKE.x+cos*r*LAKE.rx,z=LAKE.z+sin*r*LAKE.rz,yaw=Math.atan2(x-LAKE.x,z-LAKE.z);
+      qa.teleport({x,z,yaw});
+      // Skip starts that face a rock on the bank.
+      if([0,1,2,3,4].every(d=>qa.tryMove(x-Math.sin(yaw)*d,z-Math.cos(yaw)*d)))from={x,z,yaw};
+    }
+    assert.ok(from,'an open shore at '+i);
+    const f=direction(from.yaw),length=2*Math.hypot(from.x-LAKE.x,from.z-LAKE.z);
+    let last={x:qa.p.x,z:qa.p.z},far=0,deep=0;key('KeyW');
+    for(let n=0;n<320;n++){
+      run(.05);
+      assert.ok(Math.hypot(qa.p.x-last.x,qa.p.z-last.z)<1.3,'no jump back at '+i);
+      last={x:qa.p.x,z:qa.p.z};
+      far=Math.max(far,(last.x-from.x)*f.x+(last.z-from.z)*f.z);
+      const g=ground(last.x,last.z);if(g.deep){deep++;assert.ok(qa.p.y>=SWIM-.001,'Iskra floats');}
+      if(far>length*.9)break;
+    }
+    key('KeyW',false);run(.3);
+    assert.ok(deep>20&&far>length*.85,'crossed from '+i+': '+(far/length).toFixed(2));
+    if(far>length*.9)crossed++;
+  }
+  assert.ok(crossed>=10,'full crossings '+crossed);
+  qa.teleport({x:-36,z:-45,yaw:0});run(2);
+  assert.ok(Math.hypot(qa.p.x+36,qa.p.z+45)<.1,'Iskra may rest on the water');
+  const guide=trailField(qa.world().obstacles);assert.ok(guide.set({x:0,z:0}));
+  const way=guide.route({x:-44,z:-49},400);
+  assert.ok(way.length>20&&Math.hypot(way.at(-1).x,way.at(-1).z)<2,'fireflies lead ashore');
+  assert.ok(shore(way[0].x,way[0].z)<.2);
+  const dry=guide.route({x:-74,z:-64},400);
+  assert.ok(dry.every(q=>!ground(q.x,q.z).deep),'trails from land stay on land');
+  console.log('full crossings',crossed,'of 12');
+}
+test('Swim across the lake from every side.');
 key('Escape');key('Escape',false);const z=qa.p.z;key('KeyW');run(.5);key('KeyW',false);assert.equal(z,qa.p.z);
 el('quality').value='high';el('quality').dispatchEvent(new win.Event('change'));assert.equal(qa.state.quality,'high');
 el('close').click();run(.1);

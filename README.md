@@ -4,7 +4,7 @@
 
 [![Lila i Iskra w Dolinie Siedmiu Barw](dist/projekt/jazda.webp)](https://pawjan88.github.io/dolina-siedmiu-barw/)
 
-Przygodowa gra 3D po polsku. Z Łąki Motyli możesz pojechać do Szepczącego Lasu, nad Jezioro Luster, na Kryształowe Wzgórza lub do Zamku Siedmiu Barw. Możesz jechać na przełaj i w każdej chwili zawrócić. Gra korzysta z WebGL 2 i Three.js r180. Zasoby, w tym dźwięk, znajdują się w projekcie. W trakcie gry serwer dostarcza jedynie pliki statyczne.
+Przygodowa gra 3D po polsku. Z Łąki Motyli możesz pojechać do Szepczącego Lasu, nad Jezioro Luster, na Kryształowe Wzgórza lub do Zamku Siedmiu Barw. Możesz jechać na przełaj, przepłynąć Jezioro Luster z każdej strony i w każdej chwili zawrócić. Gra korzysta z WebGL 2 i Three.js r180. Zasoby, w tym dźwięk, znajdują się w projekcie. W trakcie gry serwer dostarcza jedynie pliki statyczne.
 
 ## Wersja 12 · Ostatnia nuta
 

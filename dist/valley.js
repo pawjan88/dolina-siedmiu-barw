@@ -10,6 +10,8 @@ export const OAK = anchor('Punkt · Dąb Lampionów');
 export const FALL = {x:-50,z:-68.8};
 export const LAKE = {x:-44,z:-49,rx:32,rz:23};
 export const WATER=.36;
+// Iskra floats at this height wherever the lake is deeper.
+export const SWIM=-.6;
 export const BRIDGES = [
  {a:[-38.3,-25.7],b:[-33.8,-31],width:2.72},
  {a:[-74.5,-54.1],b:[-67.4,-61],width:2.61}
@@ -185,7 +187,9 @@ export function ground(x,z,unlocked=false,riding=false) {
       return {y:r.y,kind:'rainbow'};
     }
   }
-  return {y,kind:y<WATER && shore(x,z)<1.17?'water':shore(x,z)<1.23?'sand':'grass'};
+  const edge=shore(x,z);
+  if(y<WATER&&edge<1.17)return {y:Math.max(y,SWIM),kind:'water',deep:y<SWIM};
+  return {y,kind:edge<1.23?'sand':'grass'};
 }
 export function regionAt(x,z) {
   let best=0;

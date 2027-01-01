@@ -30,6 +30,7 @@ npm test
 - Melodie kryształów trwają 7,4 s, tło lasu powtarza się co 30 s wewnątrz pliku, a szepty i dzwonki odzywają się rzadko. Brzmienie sprawdzono pomiarami i testami, bez odsłuchu.
 - Wszystkie 43 kwestie pochodzą z jednego głosu. Pocięto je w ciszy między zdaniami i sprawdzono dekodowanie, długość oraz głośność, bez odsłuchu.
 - W pomiarach bez karty graficznej praca procesora na klatkę w trybie „Lekka” wyniosła około 5 ms przed zmianami i po nich.
+- Iskra przepływa Jezioro Luster z 12 kierunków bez cofania, może stanąć na środku, a świetliki prowadzą z wody do najbliższego brzegu.
 - Pierwsza nuta powtórzona w pieśni smoka zaczyna nową próbę.
 - Lot omija wieże górą, start z tęczy jest blokowany tak samo dla F i dziennika, a wyścig kończy się po odlocie z trasy.
 
@@ -126,7 +127,7 @@ Wszystkie 10 testów z `node source/check.mjs` zakończyło się powodzeniem.
 Wszystkie trzy scenariusze przeszły pomyślnie. Uruchomiono kod gry i załadowano modele GLB w Node.js. Do obsługi strony użyto happy-dom. Zdarzenia klawiatury i dotyku były symulowane, a renderer i dźwięk zastąpiono atrapami.
 
 - `play.mjs` sprawdził galop, licznik od 0 do 21 gwiazdek, osłony kryształów, odblokowanie wianka, ruch znacznika minimapy, pauzowanie pomiaru płynności, skok i lądowanie, równoczesną obsługę joysticka i tęczy, odczarowanie trolla, kokardę, zmianę ozdoby, zapis oraz przejezdność tras z przeszkodami.
-- `missions.mjs` sprawdził stworzenia, lampiony na dębie, muzyczne kryształy, fontannę, skok nad sianem, mostek, koronę w grocie, powrót z głębokiej wody, pauzę i ustawienia jakości.
+- `missions.mjs` sprawdził stworzenia, lampiony na dębie, muzyczne kryształy, fontannę, skok nad sianem, mostek, koronę w grocie, przepłynięcie jeziora, pauzę i ustawienia jakości.
 - `ride.mjs` poprowadził Iskrę za świetlikami przy użyciu wirtualnego joysticka. Bez przenoszenia postaci pomiędzy kryształami odczarowano tęczą siedmiu strażników i zebrano wszystkie kryształy. Po użyciu przycisku wjazdu na tęczę Iskra przejechała od zamku do wodospadu.
 
 ## Stajnia, kolory i kolizje
