@@ -78,7 +78,7 @@ let hoofMesh;
 const feet=[];
 let rayMark=null,rayMarkUntil=0;
 let redraw=true,playing=false,paused=false,ready=false,elapsed=0,frameAt=0,saveAt=0,nextFoot=0,beat=0,nextEffect=0,lastPaint=0,lastChirp=0,flowerTime=-100,
-  lastPrompt=0,coverBlend=0,fadeSafe=0,sunAt=0,nextResolution=0,slowTime=0,qualityLoaded='';
+  lastPrompt=0,coverBlend=0,sunAt=0,nextResolution=0,slowTime=0,qualityLoaded='';
 let guide,guideTarget=null,guideLine=[],lastGuide=-1;
 const trailLight=new T.InstancedMesh(new T.IcosahedronGeometry(.117,1),new T.MeshBasicMaterial({color:'#fff799',toneMapped:false}),32);
 trailLight.count=0;trailLight.frustumCulled=false;scene.add(trailLight);
@@ -480,7 +480,7 @@ function newGame(){
   const run=Math.max(Date.now(),state.run+1,readSave(storage).run+1);
   Object.assign(state,defaultSave(state),{run});adv.reset();audio.restart();
   elapsed=saveAt=nextFoot=nextEffect=lastPaint=lastChirp=lastPrompt=0;
-  fadeSafe=sunAt=nextResolution=slowTime=0;
+  sunAt=nextResolution=slowTime=0;
   flowerTime=-100;rayMarkUntil=0;guideTo(null);guideLine=[];
   guards.reset();loot.reset();effects.reset();
   moss.visible=false;mossState.phase='idle';mossState.last=0;sun.intensity=3.02;
@@ -584,7 +584,7 @@ function movement(dt){
   if(k.has('ShiftLeft')||k.has('ShiftRight'))target=throttle>0?11.8*throttle:target;
   if(!garden&&!p.deck&&starCount(state.items)>=8&&target>10)target*=1.24;
   if(garden&&target>0)target=Math.min(target,5.25-2.25*Math.min(1,Math.abs(ix)));
-  if(p.wading>.04)target*=.65;
+  if(p.wading>0)target*=.65;
   // Give young riders time to cast as they cross a shield at full gallop.
   if(!p.deck && target>3 && guards.blocked.size){
     for(const g of CRYSTALS)if(guards.blocked.has(g.id)&&distance(p.x,p.z,g)<5.4){target=2.6;break;}
@@ -645,13 +645,11 @@ function movement(dt){
   if(wasRiding&&!p.deck && (distance(p.x,p.z,RAINBOW_END)<4.2||distance(p.x,p.z,RAINBOW_START)<4.2)){
     effects.burst(p.x,g.y+.9,p.z,24);audio.collect();
   }
-  p.y=Math.max(g.y,T.MathUtils.damp(p.y,g.y,p.deck?32:23,dt));
+  // Climb from the water onto a bridge instead of appearing on top of it.
+  p.y=g.kind==='wood'&&g.y-p.y>.1?T.MathUtils.damp(p.y,g.y,12,dt):Math.max(g.y,T.MathUtils.damp(p.y,g.y,p.deck?32:23,dt));
   horse.rotation.x=p.pitch;
   p.land=Math.max(0,p.land-dt);
-  if(g.kind==='water'&&g.y<-.53 && p.jump<.75){
-    p.wading+=dt;
-    if(p.wading>.35)gentleReturn();
-  } else p.wading=0;
+  p.wading=g.deep?p.wading+dt:0;
   const pace=dt>0?Math.min(moved/dt,Math.abs(p.speed)):0;
   if(landed){
     audio.step(g.kind,pace,true);nextFoot=elapsed+.19;beat=0;
@@ -668,16 +666,10 @@ function movement(dt){
   if(elapsed>saveAt && p.jump<.024 && g.kind!=='water' && !p.deck && p.blocked===0 && g.y>.13){
     state.safe={x:p.x,z:p.z,yaw:p.yaw};save();saveAt=elapsed+1.35;
   }
-  horse.position.set(p.x,p.y+p.jump-Math.sin(p.land/.18*Math.PI)*.032,p.z);
+  const float=p.wading?Math.sin(elapsed*2.3)*.045*Math.min(1,p.wading*2):0;
+  horse.position.set(p.x,p.y+p.jump-Math.sin(p.land/.18*Math.PI)*.032+float,p.z);
   horse.rotation.y=p.yaw;
   if((stopped||p.speed===0)&&p.jump===0)setAnimation('Stój');else setGait();
-}
-function gentleReturn(){
-  if(elapsed<fadeSafe)return;
-  fadeSafe=elapsed+1.5;
-  effects.burst(p.x,p.y+.38,p.z,26,['#bdf1e6','#e9ffda'],1.15);
-  teleport(state.safe);
-  ui.flash('Iskra wróciła na ścieżkę','home',1650);
 }
 function cameraUpdate(dt,immediate=false,stable=false){
   const f=direction(p.yaw);

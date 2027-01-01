@@ -1,5 +1,5 @@
 import { hedgeClearance } from './garden.js';
-import {ground,inside} from './valley.js';
+import {WATER,ground,inside} from './valley.js';
 
 // Flood from the treasure so the rider can leave the trail anywhere, turn
 // around and rejoin it. This field is only built when the player asks.
@@ -11,7 +11,9 @@ export function trailField(objects){
   const closed=new Uint8Array(total),next=new Int32Array(total),queue=new Int32Array(total);
   for(let i=0;i<total;i++){
     const x=X(i),z=Z(i);
-    if(!inside(x,z)||ground(x,z).y<-.37||hedgeClearance(x,z)<.82)closed[i]=1;
+    // Trails stay on land, but deep water (2) still leads a swimmer ashore.
+    if(!inside(x,z)||hedgeClearance(x,z)<.82)closed[i]=1;
+    else if(ground(x,z).y<-.37)closed[i]=2;
   }
   for(const o of objects){
     // Leave room to steer the full length of Iskra around trees and crystal spires.
@@ -25,7 +27,7 @@ export function trailField(objects){
     for(let j=Math.floor(z)-5;j<=z+5;j++)for(let i=Math.floor(x)-5;i<=x+5;i++){
       if(!inside(i,j))continue;
       const k=idx(i,j),q=(i-x)**2+(j-z)**2;
-      if(q<d&&!closed[k]&&(!connected||next[k]>=0)){best=k;d=q;}
+      if(q<d&&(connected?next[k]>=0:!closed[k])){best=k;d=q;}
     }
     return best;
   }
@@ -45,6 +47,16 @@ export function trailField(objects){
           queue[count++]=k;next[k]=a;
         }
       }
+      // Continue from every shore at once, so each way out is the shortest.
+      for(let i=0;i<count;i++){
+        const a=queue[i];
+        for(const off of offsets){
+          const k=a+off;
+          if(closed[k]!==2||next[k]>=0)continue;
+          if(Math.abs(off)>1&&Math.abs(off)!==cols&&(closed[a+X(k)-X(a)]===1||closed[a+(Z(k)-Z(a))*cols]===1))continue;
+          queue[count++]=k;next[k]=a;
+        }
+      }
       return true;
     },
     route(p,max=36){
@@ -52,7 +64,8 @@ export function trailField(objects){
       const pts=[];
       for(let n=0;a>=0 && n<max;n++){
         const x=X(a),z=Z(a);
-        pts.push({x,z,y:ground(x,z).y});
+        const g=ground(x,z);
+        pts.push({x,z,y:g.deep?WATER:g.y});
         if(a===next[a])break;
         a=next[a];
       }
